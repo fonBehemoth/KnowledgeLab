@@ -28,7 +28,7 @@ const videoVisibility = new IntersectionObserver(entries => {
   }
 }, { threshold: 0.55 });
 
-document.querySelectorAll('.film video').forEach(video => videoVisibility.observe(video));
+document.querySelectorAll('main video:not(.cap-preview video)').forEach(video => videoVisibility.observe(video));
 
 for (const link of document.querySelectorAll('[data-animation]')) {
   const image = link.querySelector('img');
@@ -52,4 +52,42 @@ for (const chooser of document.querySelectorAll('.team-options')) {
       document.getElementById(item.getAttribute('aria-controls')).hidden=!active;
     }
   });
+}
+for (const item of document.querySelectorAll('.cap-item')) {
+  const preview=item.querySelector('.cap-preview');
+  const video=preview?.querySelector('video');
+  item.addEventListener('pointermove',event=>{
+    if(event.pointerType!=='mouse')return;
+    const bounds=item.getBoundingClientRect();
+    preview.style.setProperty('--cursor-x',(event.clientX-bounds.left)+'px');
+    preview.style.setProperty('--cursor-y',(event.clientY-bounds.top)+'px');
+  });
+  item.addEventListener('toggle',()=>{
+    if(!video)return;
+    if(item.open)video.play().catch(()=>{});
+    else video.pause();
+  });  item.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') item.open = true;
+  });
+  item.addEventListener('pointerleave', event => {
+    if (event.pointerType === 'mouse') item.open = false;
+  });
+  item.addEventListener('keydown', event => {
+    if (event.key === 'Escape') item.open = false;
+  });
+}
+for(const button of document.querySelectorAll('.rail-arrow')){
+ button.addEventListener('click',()=>{
+  const strip=button.parentElement.querySelector('.team-options');
+  strip.scrollBy({left:Number(button.dataset.slide)*strip.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ });
+}
+const logoWindow=document.querySelector('.logo-window');
+if(logoWindow&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const strip=logoWindow.querySelector('.logo-strip');
+ const duplicate=strip.cloneNode(true);
+ duplicate.setAttribute('aria-hidden','true');
+ duplicate.inert=true;
+ logoWindow.append(duplicate);
+ logoWindow.classList.add('moving-logos');
 }
