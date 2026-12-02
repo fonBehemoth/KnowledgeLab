@@ -30,7 +30,7 @@ function bakeChunk(name,outName,extra){
   }
   src=out+src.slice(pos);
   // 2) raw substrings inside HTML/SVG strings
-  for(const [a,b] of extra){const n=src.split(a).length-1;if(n<1)throw new Error('raw not found in '+name+': '+a);src=src.split(a).join(b);log.push(name.slice(0,4)+' | RAW x'+n+' [['+a+']]')}
+  for(const [a,b] of extra){if(a instanceof RegExp){if(!a.test(src))throw new Error('raw not found in '+name+': '+a);src=src.replace(a,()=>b);log.push(name.slice(0,4)+' | RAW re [['+a.source.slice(0,40)+']]');continue}const n=src.split(a).length-1;if(n<1)throw new Error('raw not found in '+name+': '+a);src=src.split(a).join(b);log.push(name.slice(0,4)+' | RAW x'+n+' [['+a+']]')}
   fs.writeFileSync(path.join(CH,outName),src);
 }
 
@@ -51,6 +51,11 @@ function replaceLogoComponent(file){
   fs.writeFileSync(file,src);log.push(path.basename(file)+' | LOGO component -> img x'+count);
 }
 
+const FLOW='/KnowledgeLab/dust-preview/media/mindi-flow.png';
+const PH='/KnowledgeLab/dust-preview/static/landing/people/client-placeholder.svg';
+const PEOPLE=['quote-testimonial.png','shashank-khanna.png','ryan-wang.png','matthieu-birach.jpg'];
+// fallback press list in chunk 942 (used when the page has no news data)
+const PRESS_FALLBACK=/let T=\[\{source:"VIBESCALING PODCAST"[\s\S]*?\}\];/;
 const C942='942-b17bc0fb140a3e40.js',C1477='1477-876c99518da833d2.js',R942='942-home-ru.js',R1477='1477-home-ru.js';
 bakeChunk(C942,R942,[
   ['class="room-label" x="14" y="3">Engineering<','class="room-label" x="14" y="3">Разработка<'],
@@ -59,9 +64,16 @@ bakeChunk(C942,R942,[
   ['class="room-label" x="14" y="3">Product \\xb7 Sales<','class="room-label" x="14" y="3">Продукт \\xb7 Продажи<'],
   ['</span>just now\'','</span>только что\''],
   ['/static/landing/home/agent-dust.png','/static/landing/home/agent-mindi.png'],
-  ['startRoom:"office-t",label:"@Dust"','startRoom:"office-t",label:"@MINDI"']
-].filter(([a])=>a.indexOf('@Dust')<0));
-bakeChunk(C1477,R1477,[]);
+  ['startRoom:"office-t",label:"@Dust"','startRoom:"office-t",label:"@MINDI"'],
+  // owner's remarks 2026-12-02: diagram with the MINDI symbol, MINDI collaboration picture,
+  // neutral photo placeholder instead of real people, press fallback list without real outlets
+  ['/KnowledgeLab/dust-preview/static/landing/home/coordinated-flow.png',FLOW],
+  ['/static/landing/home/team-sport-collab.svg','/static/landing/home/team-mindi-collab.svg'],
+  ...PEOPLE.map(p=>['/KnowledgeLab/dust-preview/static/landing/people/'+p,PH]),
+  [PRESS_FALLBACK,'let T=['+[1,2,3].map(()=>'{source:"Источник",title:"Здесь будут новости компании",date:"Дата",href:"#"}').join(',')+'];']
+].filter(([a])=>typeof a!=='string'||a.indexOf('@Dust')<0));
+// MINDI is a desktop app: no Chrome extension item in the header Product menu or the footer
+bakeChunk(C1477,R1477,[['{title:"Chrome Extension",href:"/home/chrome-extension"},','']]);
 replaceLogoComponent(path.join(CH,R1477));
 // header logo lives in chunk 1245
 const C1245='1245-488ebae8f3628f46.js',R1245='1245-home-ru.js';
@@ -70,6 +82,20 @@ replaceLogoComponent(path.join(CH,R1245));
 
 // ---------- HTML ----------
 const srcHtml=process.argv[2];let h=fs.readFileSync(srcHtml,'utf8');
+// owner's remarks 2026-12-02 (applied to the English source before translation)
+function must(re,rep,label){const n=(h.match(re)||[]).length;if(!n)throw new Error('html: not found '+label);h=h.replace(re,rep);log.push('html | '+label+' x'+n)}
+// no Chrome extension: header Product menu item and footer link
+must(/<li><a role="menuitem"[^>]*href="[^"]*\/chrome-extension\/">Chrome Extension<\/a><\/li>/g,'','chrome menu item');
+must(/<a href="[^"]*\/chrome-extension\/">(?:<span[^>]*>)+Chrome Extension(?:<\/span>)+<\/a>/g,'','chrome footer link');
+// Zendesk diagram with the MINDI symbol
+must(/(<img alt="Dust coordinating a Zendesk ticket[^>]*?) srcset="[^"]*" src="[^"]*"/g,'$1 src="'+FLOW+'"','flow diagram');
+// collaboration picture without Dust
+must(/\/static\/landing\/home\/team-sport-collab\.svg/g,'/static/landing/home/team-mindi-collab.svg','collab picture');
+// photos of real people -> neutral placeholder (SVG: next/image renders it without srcset)
+must(/<img (?=[^>]*(?:quote-testimonial|shashank-khanna|ryan-wang|matthieu-birach))[^>]*>/g,t=>t.replace(/ srcset="[^"]*"/,'').replace(/ sizes="[^"]*"/,'').replace(/ src="[^"]*"/,' src="'+PH+'"'),'people photos');
+h=h.replace(/<link [^>]*(?:quote-testimonial|shashank-khanna|ryan-wang|matthieu-birach)[^>]*>/g,'');
+// press items: no links to real outlets
+must(/href="https:\/\/(?:sifted\.eu|www\.axios\.com|www\.forbes\.com)\/[^"]*"/g,'href="#"','press links');
 const dec=s=>s.replace(/&#x27;/g,"'").replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&nbsp;/g,'\u00a0').replace(/&amp;/g,'&');
 const encT=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const encA=s=>encT(s).replace(/"/g,'&quot;');
@@ -97,7 +123,7 @@ if(!h.includes('mindi-theme.css'))h=h.replace('</head>','<link rel="stylesheet" 
 h=h.replace('<html>','<html lang="ru" data-preview-baked="ru">');
 // __NEXT_DATA__ news (press block)
 h=h.replace(/(<script id="__NEXT_DATA__" type="application\/json">)([\s\S]*?)(<\/script>)/,(m,a,j,b)=>{const data=JSON.parse(j);
-  for(const n of data.props.pageProps.news||[])for(const k of ['title','date'])if(plain.has(n[k])){unused.delete(n[k]);n[k]=plain.get(n[k])}
+  for(const n of data.props.pageProps.news||[]){for(const k of ['source','title','date'])if(plain.has(n[k])){unused.delete(n[k]);n[k]=plain.get(n[k])}n.href='#'}
   return a+JSON.stringify(data).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026')+b});
 fs.writeFileSync(path.join(root,'home/index.html'),h);
 console.log(log.join('\n'));

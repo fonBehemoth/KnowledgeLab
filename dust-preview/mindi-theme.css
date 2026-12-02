@@ -49,3 +49,21 @@ img.mindi-logo.h-6 { height: 28px !important; }
 .grid > div:nth-child(1) > ul > li:hover { background: rgba(185,217,240,.35) !important; }
 .grid > div:nth-child(2) > ul > li:hover { background: rgba(249,216,155,.35) !important; }
 .grid > div:nth-child(3) > ul > li:hover { background: rgba(197,210,222,.40) !important; }
+
+/* ---- Owner's remarks 2026-12-02 ---- */
+/* MINDI is a desktop app: hide links to the Chrome extension page on pages that still carry
+   them (header Product menu, footer). The baked home page has them removed from its files. */
+li:has(> a[href*="/chrome-extension"]), a[href*="/chrome-extension"] { display: none !important; }
+
+/* Home, «Единая система»: numbers 01–04 in presentation colours
+   (brand blue from preview/branding.css, orange / amber / slate from the palette above) */
+html[data-preview-baked] .grid > div:nth-child(1) > article span.font-mono.text-2xl { color: #0F89F6 !important; }
+html[data-preview-baked] .grid > div:nth-child(2) > article span.font-mono.text-2xl { color: #E8741A !important; }
+html[data-preview-baked] .grid > div:nth-child(3) > article span.font-mono.text-2xl { color: #E8A23A !important; }
+html[data-preview-baked] .grid > div:nth-child(4) > article span.font-mono.text-2xl { color: #3F5469 !important; }
+
+/* Home, «Командная работа» tabs: list markers in the same four colours */
+html[data-preview-baked] li.flex.items-start.gap-5.py-5 > span:first-child > [aria-hidden="true"] { color: #0F89F6 !important; }
+html[data-preview-baked] li.flex.items-start.gap-5.py-5:nth-child(4n+2) > span:first-child > [aria-hidden="true"] { color: #E8741A !important; }
+html[data-preview-baked] li.flex.items-start.gap-5.py-5:nth-child(4n+3) > span:first-child > [aria-hidden="true"] { color: #E8A23A !important; }
+html[data-preview-baked] li.flex.items-start.gap-5.py-5:nth-child(4n+4) > span:first-child > [aria-hidden="true"] { color: #3F5469 !important; }
