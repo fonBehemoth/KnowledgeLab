@@ -1,3 +1,4 @@
+(()=>{if(!document.querySelector('link[href$="mindi-theme.css"]')){const l=document.createElement('link');l.rel='stylesheet';l.href='/KnowledgeLab/dust-preview/mindi-theme.css';document.head.append(l)}})();
 (async()=>{
  const base='/KnowledgeLab/dust-preview/',url=new URL(location.href);
  const lang=url.searchParams.get('lang')||localStorage.getItem('dust-preview-lang')||'en';

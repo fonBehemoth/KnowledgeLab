@@ -1,0 +1,39 @@
+/* MINDI theme: logo + trust cards. Lives in a separate file because React re-renders and overwrites inline HTML edits. */
+
+/* ---- Logo (header, desktop + mobile): hide the Dust SVG, show MINDI instead ---- */
+a:has(> svg[viewBox="0 0 96 24"]) {
+  display: block !important;
+  width: 153px; height: 36px;
+  background: url("/KnowledgeLab/dust-preview/static/mindi-logo.png") left center / contain no-repeat;
+}
+a > svg[viewBox="0 0 96 24"] { display: none !important; }
+div.h-\[24px\].w-\[96px\] { height: 36px !important; width: 153px !important; }
+
+/* ---- Trust cards (presentation palette: ice blue / amber / slate) ---- */
+.grid:has(> div > header > svg[viewBox="0 0 77 100"]) > div:nth-child(1) { background: #EAF3FA !important; }
+.grid:has(> div > header > svg[viewBox="0 0 77 100"]) > div:nth-child(2) { background: #FFF4E1 !important; }
+.grid:has(> div > header > svg[viewBox="0 0 77 100"]) > div:nth-child(3) { background: #EBEFF3 !important; }
+
+/* lock icons: base + shackle (light) / body (strong) */
+.grid > div:nth-child(1) > header > svg path:nth-child(1) { fill: #B9D9F0 !important; }
+.grid > div:nth-child(1) > header > svg path:nth-child(2) { stroke: #B9D9F0 !important; }
+.grid > div:nth-child(1) > header > svg path:nth-child(3) { fill: #3A7CB8 !important; }
+.grid > div:nth-child(2) > header > svg path:nth-child(1) { fill: #F9D89B !important; }
+.grid > div:nth-child(2) > header > svg path:nth-child(2) { stroke: #F9D89B !important; }
+.grid > div:nth-child(2) > header > svg path:nth-child(3) { fill: #E8A23A !important; }
+.grid > div:nth-child(3) > header > svg path:nth-child(1) { fill: #C5D2DE !important; }
+.grid > div:nth-child(3) > header > svg path:nth-child(2) { stroke: #C5D2DE !important; }
+.grid > div:nth-child(3) > header > svg path:nth-child(3) { fill: #3F5469 !important; }
+
+/* numbers 01/02/03 */
+.grid > div:nth-child(1) > header span:first-child { color: #3A7CB8 !important; }
+.grid > div:nth-child(2) > header span:first-child { color: #E8741A !important; }
+.grid > div:nth-child(3) > header span:first-child { color: #3F5469 !important; }
+
+/* bullets and row hover */
+.grid > div:nth-child(1) > ul > li > span:first-child { background: #3A7CB8 !important; }
+.grid > div:nth-child(2) > ul > li > span:first-child { background: #E8A23A !important; }
+.grid > div:nth-child(3) > ul > li > span:first-child { background: #3F5469 !important; }
+.grid > div:nth-child(1) > ul > li:hover { background: rgba(185,217,240,.35) !important; }
+.grid > div:nth-child(2) > ul > li:hover { background: rgba(249,216,155,.35) !important; }
+.grid > div:nth-child(3) > ul > li:hover { background: rgba(197,210,222,.40) !important; }
