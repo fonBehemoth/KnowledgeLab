@@ -50,3 +50,10 @@ html.no-js .home-reveal { opacity: 1 !important; transform: none !important; }
 .mindi-mobile-group > a { color: rgba(0,0,0,.7); font-size: 15px; padding: 3px 0; }
 .mindi-mobile-group > small { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: rgba(0,0,0,.4); margin-top: 8px; }
 @media (min-width: 1280px) { .mindi-mobile-menu { display: none !important; } }
+
+/* Logo keeps the PNG's natural aspect ratio (base sheet caps img at max-width:100% inside a 96px box) */
+.mindi-logo { max-width: none; object-fit: contain; }
+div:has(> a > img.mindi-logo) { width: auto; flex-shrink: 0; }
+
+/* Fixed header: semi-transparent frosted bar so scrolled content does not show through as a mess */
+div.fixed.top-0.h-24 { background: rgba(255, 255, 255, .72); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); border-bottom: 1px solid rgba(15, 40, 80, .08) !important; }
