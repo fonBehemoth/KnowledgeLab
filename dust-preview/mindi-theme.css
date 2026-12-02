@@ -9,6 +9,18 @@ a:has(> svg[viewBox="0 0 96 24"]) {
 a > svg[viewBox="0 0 96 24"] { display: none !important; }
 div.h-\[24px\].w-\[96px\] { height: 36px !important; width: 153px !important; }
 
+/* Footer logo on pages that still draw the Dust SVG */
+.col-span-12 > svg[viewBox="0 0 96 24"] { display: none !important; }
+.col-span-12:has(> svg[viewBox="0 0 96 24"])::before {
+  content: ""; display: block; width: 119px; height: 28px;
+  background: url("/KnowledgeLab/dust-preview/static/mindi-logo.png") left center / contain no-repeat;
+}
+
+/* Baked pages draw the MINDI logo as <img class="mindi-logo"> (keep its natural aspect ratio) */
+img.mindi-logo { max-width: none !important; width: auto !important; object-fit: contain; display: block; }
+img.mindi-logo.h-\[24px\] { height: 36px !important; }
+img.mindi-logo.h-6 { height: 28px !important; }
+
 /* ---- Trust cards (presentation palette: ice blue / amber / slate) ---- */
 .grid:has(> div > header > svg[viewBox="0 0 77 100"]) > div:nth-child(1) { background: #EAF3FA !important; }
 .grid:has(> div > header > svg[viewBox="0 0 77 100"]) > div:nth-child(2) { background: #FFF4E1 !important; }

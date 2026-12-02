@@ -10,6 +10,8 @@
  const u=new URL(a.href);if(u.origin===location.origin&&!u.pathname.startsWith(base)){u.pathname=base+u.pathname.slice(1);a.href=u.href}
  if(u.pathname.startsWith(base)){e.stopImmediatePropagation();if(a.target!=='_blank'&&!e.ctrlKey&&!e.metaKey){e.preventDefault();location.assign(a.href)}}},true);
  document.documentElement.lang=valid;
+ // Pages with Russian text baked into their files (data-preview-baked) need no runtime translation.
+ if(document.documentElement.hasAttribute('data-preview-baked'))return;
  const dict=new Map(Object.entries(await (await fetch(base+valid+'.json')).json()));const allowed=new Set(await (await fetch(base+'public-strings.json')).json());const seen=new Set(),queue=[];let work=false,timer;const orig=new Map();
  // Brand: replace the word Dust with MINDI in visible text after translation.
  // EXCEPTION pending the user's decision: customer quotes (blockquote, figure, the quote
