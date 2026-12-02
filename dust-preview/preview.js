@@ -10,7 +10,7 @@
  const u=new URL(a.href);if(u.origin===location.origin&&!u.pathname.startsWith(base)){u.pathname=base+u.pathname.slice(1);a.href=u.href}
  if(u.pathname.startsWith(base)){e.stopImmediatePropagation();if(a.target!=='_blank'&&!e.ctrlKey&&!e.metaKey){e.preventDefault();location.assign(a.href)}}},true);
  document.documentElement.lang=valid;
- const dict=new Map(Object.entries(await (await fetch(base+valid+'.json')).json()));const allowed=new Set(await (await fetch(base+'public-strings.json')).json());const seen=new Set(),queue=[];let work=false,failed=false,timer;
+ const dict=new Map(Object.entries(await (await fetch(base+valid+'.json')).json()));const allowed=new Set(await (await fetch(base+'public-strings.json')).json());const seen=new Set(),queue=[];let work=false,timer;const orig=new Map();
  // Brand: replace the word Dust with MINDI in visible text after translation.
  // EXCEPTION pending the user's decision: customer quotes (blockquote, figure, the quote
  // carousel with .home-quote-slide) and the press block ("In the press" / "News and
@@ -26,10 +26,12 @@
  function scan(){clearTimeout(timer);const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();){if(!n.parentElement||n.parentElement.closest('[data-preview-tools],script,style,textarea,pre,code,svg,[contenteditable]')){
   // SVG text (e.g. "@Dust" labels) is not translated, but the brand is still replaced.
   if(n.parentElement&&n.parentElement.closest('svg')&&!n.parentElement.closest('script,style')&&/\bDust\b/.test(n.data)&&!isExempt(n.parentElement))n.data=rb(n.data);continue}
- const s=n.data.trim().replace(/\s+/g,' ');if(!s)continue;const t=dict.get(s);if(t&&t!==s)n.data=n.data.replace(n.data.trim(),()=>t);else if(!seen.has(s)&&allowed.has(s)&&!dict.has(s)){seen.add(s);queue.push(s)}
- const pending=seen.has(s)&&!dict.has(s)&&!failed;if(!pending&&/\bDust\b/.test(n.data)&&!isExempt(n.parentElement))n.data=rb(n.data)}brandAttrs();if(!work&&queue.length)translate()}
+ let s=n.data.trim().replace(/\s+/g,' ');if(!s)continue;if(!dict.has(s)&&orig.has(s))s=orig.get(s);const t=dict.get(s);let translated=false;if(t&&t!==s){n.data=n.data.replace(n.data.trim(),()=>t);translated=true}else if(!seen.has(s)&&allowed.has(s)&&!dict.has(s)){seen.add(s);queue.push(s)}
+ // Untranslated text (still waiting for translation or never translated) is branded too;
+ // orig keeps the English source so the translation can still be applied later.
+ if(/\bDust\b/.test(n.data)&&!isExempt(n.parentElement)){if(!translated)orig.set(rb(s),s);n.data=rb(n.data)}}brandAttrs();if(!work&&queue.length)translate()}
  async function translate(){work=true;while(queue.length){const items=[];let len=0;while(queue.length&&items.length<24&&(len+queue[0].length<1000||!items.length)){const s=queue.shift();items.push(s);len+=s.length}
- try{const q=new URLSearchParams({client:'gtx',sl:'en',tl:valid,dt:'t',q:items.map(s=>s.replace(/\bDust\b/g,'DUSTBRAND')).join('\n')});const r=await fetch('https://translate.googleapis.com/translate_a/single?'+q,{credentials:'omit'});const data=await r.json(),lines=data[0].map(row=>row[0]).join('').trim().split(/\s*\n\s*/);if(lines.length===items.length)items.forEach((s,i)=>dict.set(s,lines[i].replace(/DUSTBRAND/gi,'Dust')));else if(items.length>1){for(const s of items){const single=new URLSearchParams(q);single.set('q',s.replace(/\bDust\b/g,'DUSTBRAND'));const v=await(await fetch('https://translate.googleapis.com/translate_a/single?'+single,{credentials:'omit'})).json();dict.set(s,v[0].map(x=>x[0]).join('').replace(/DUSTBRAND/gi,'Dust'))}}scan()}catch{failed=true;queue.length=0;scan();break}}work=false}
+ try{const q=new URLSearchParams({client:'gtx',sl:'en',tl:valid,dt:'t',q:items.map(s=>s.replace(/\bDust\b/g,'DUSTBRAND')).join('\n')});const r=await fetch('https://translate.googleapis.com/translate_a/single?'+q,{credentials:'omit'});const data=await r.json(),lines=data[0].map(row=>row[0]).join('').trim().split(/\s*\n\s*/);if(lines.length===items.length)items.forEach((s,i)=>dict.set(s,lines[i].replace(/DUSTBRAND/gi,'Dust')));else if(items.length>1){for(const s of items){const single=new URLSearchParams(q);single.set('q',s.replace(/\bDust\b/g,'DUSTBRAND'));const v=await(await fetch('https://translate.googleapis.com/translate_a/single?'+single,{credentials:'omit'})).json();dict.set(s,v[0].map(x=>x[0]).join('').replace(/DUSTBRAND/gi,'Dust'))}}scan()}catch{break}}work=false}
  new MutationObserver(()=>{clearTimeout(timer);timer=setTimeout(scan,120)}).observe(document.body,{subtree:true,childList:true,characterData:true});
  // The page framework may reset document.title later; keep it translated and branded.
  new MutationObserver(brandTitle).observe(document.head,{subtree:true,childList:true,characterData:true});scan();
