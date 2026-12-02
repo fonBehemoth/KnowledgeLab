@@ -212,8 +212,8 @@
   "Connect Dust to 70+ connectors, including Slack, Notion, Google Drive, GitHub, Salesforce, and Zendesk. Give agents the context they need to get work done.": "Подключите MINDI к 70+ источникам, включая Slack, Notion, Google Drive, GitHub, Salesforce и Zendesk. Дайте агентам контекст, необходимый для работы.",
   "Multiplayer AI for cross-functional work": "Многопользовательский ИИ для работы между отделами",
   "Bring people and agents into the same workflow. Dust helps teams coordinate complex work across departments using shared context, reusable skills, connected tools, and human review.": "Объедините людей и агентов в одном рабочем процессе. MINDI помогает командам координировать сложную работу между отделами с помощью общего контекста, повторно используемых навыков, подключённых инструментов и проверки людьми.",
-  "Model flexibility": "Свобода выбора моделей",
-  "Build agents with 20+ frontier and open-source models from OpenAI, Anthropic, Google, Mistral, and more. Choose the model that fits each workflow.": "Создавайте агентов на основе 20+ передовых и открытых моделей от OpenAI, Anthropic, Google, Mistral и других. Выбирайте модель под каждый процесс.",
+  "Model flexibility": "Локальная модель",
+  "Build agents with 20+ frontier and open-source models from OpenAI, Anthropic, Google, Mistral, and more. Choose the model that fits each workflow.": "Агенты работают на локальной модели внутри программы MINDI.",
   "AI-native governance": "Управление, созданное для ИИ",
   "Control how AI is used across your company. Set permissions for data, tools, systems, and agents, then use audit logs and analytics to monitor activity, adoption, usage, costs, and ROI.": "Контролируйте, как в компании используется ИИ. Задавайте права доступа к данным, инструментам, системам и агентам, а затем отслеживайте активность, внедрение, использование, затраты и окупаемость с помощью журналов аудита и аналитики.",
 

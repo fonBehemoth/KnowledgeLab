@@ -67,3 +67,7 @@ html[data-preview-baked] li.flex.items-start.gap-5.py-5 > span:first-child > [ar
 html[data-preview-baked] li.flex.items-start.gap-5.py-5:nth-child(4n+2) > span:first-child > [aria-hidden="true"] { color: #E8741A !important; }
 html[data-preview-baked] li.flex.items-start.gap-5.py-5:nth-child(4n+3) > span:first-child > [aria-hidden="true"] { color: #E8A23A !important; }
 html[data-preview-baked] li.flex.items-start.gap-5.py-5:nth-child(4n+4) > span:first-child > [aria-hidden="true"] { color: #3F5469 !important; }
+
+/* Home, card 03: the hover video lists model vendors (Gpt, Claude, Mistral, Gemini) and is not
+   shown; the program works on a local model (owner 2026-12-03). */
+html[data-preview-baked] div:has(> video[src*="best-model"]) { display: none !important; }

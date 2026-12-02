@@ -53,6 +53,8 @@ function replaceLogoComponent(file){
 
 const FLOW='/KnowledgeLab/dust-preview/media/mindi-flow.png';
 const PH='/KnowledgeLab/dust-preview/static/landing/people/client-placeholder.svg';
+const LOGO_PH='/KnowledgeLab/dust-preview/static/landing/home/client-logo-placeholder.svg';
+const LOGOS=Array.from({length:12},()=>({name:'Логотип клиента',src:LOGO_PH,width:600,height:300,caseStudyUrl:null}));
 const PEOPLE=['quote-testimonial.png','shashank-khanna.png','ryan-wang.png','matthieu-birach.jpg'];
 // fallback press list in chunk 942 (used when the page has no news data)
 const PRESS_FALLBACK=/let T=\[\{source:"VIBESCALING PODCAST"[\s\S]*?\}\];/;
@@ -70,6 +72,8 @@ bakeChunk(C942,R942,[
   ['/KnowledgeLab/dust-preview/static/landing/home/coordinated-flow.png',FLOW],
   ['/static/landing/home/team-sport-collab.svg','/static/landing/home/team-mindi-collab.svg'],
   ...PEOPLE.map(p=>['/KnowledgeLab/dust-preview/static/landing/people/'+p,PH]),
+  // client logo strip: neutral placeholders instead of real company logos (owner 2026-12-03)
+  ['function p(){let{query:e}=(0,u.useRouter)(),{geoData:t}=(0,i.Z)(),o="string"==typeof e.geo?e.geo.toUpperCase():void 0,a=null!=o?o:null==t?void 0:t.countryCode,n=(0,r.$O)(a);return(0,l.S)(n,(0,r.NP)((0,r.rJ)(n)))}','function p(){return '+JSON.stringify(LOGOS)+'}'],
   [PRESS_FALLBACK,'let T=['+[1,2,3].map(()=>'{source:"Источник",title:"Здесь будут новости компании",date:"Дата",href:"#"}').join(',')+'];']
 ].filter(([a])=>typeof a!=='string'||a.indexOf('@Dust')<0));
 // MINDI is a desktop app: no Chrome extension item in the header Product menu or the footer
@@ -94,6 +98,11 @@ must(/\/static\/landing\/home\/team-sport-collab\.svg/g,'/static/landing/home/te
 // photos of real people -> neutral placeholder (SVG: next/image renders it without srcset)
 must(/<img (?=[^>]*(?:quote-testimonial|shashank-khanna|ryan-wang|matthieu-birach))[^>]*>/g,t=>t.replace(/ srcset="[^"]*"/,'').replace(/ sizes="[^"]*"/,'').replace(/ src="[^"]*"/,' src="'+PH+'"'),'people photos');
 h=h.replace(/<link [^>]*(?:quote-testimonial|shashank-khanna|ryan-wang|matthieu-birach)[^>]*>/g,'');
+// client logo strip: same markup React renders for a logo without a case study link
+{const open='<div class="home-trusted-track flex w-max items-end gap-x-16 sm:gap-x-20 lg:gap-x-24">';const i=h.indexOf(open);if(i<0)throw new Error('html: logo track not found');
+ let j=i+open.length,d=1;const tag=/<(\/?)div\b[^>]*>/g;tag.lastIndex=j;let m;while(d&&(m=tag.exec(h))){d+=m[1]?-1:1;j=tag.lastIndex}
+ const item=(hidden)=>'<div class="home-trusted-item flex flex-shrink-0 flex-col items-center gap-1" aria-hidden="'+hidden+'"><div class="flex h-12 items-center justify-center opacity-70 transition-opacity duration-150 ease-in-out [.home-trusted-item:hover_&amp;]:opacity-100 md:h-14"><img alt="'+(hidden?'':'Логотип клиента')+'" loading="lazy" width="600" height="300" decoding="async" data-nimg="1" class="h-auto w-auto max-h-full max-w-full object-contain grayscale" style="color:transparent" src="'+LOGO_PH+'"/></div><div class="flex h-4 items-center justify-center"></div></div>';
+ h=h.slice(0,i)+open+LOGOS.map(()=>item(false)).join('')+LOGOS.map(()=>item(true)).join('')+'</div>'+h.slice(j);log.push('html | logo strip -> placeholders x'+LOGOS.length*2)}
 // press items: no links to real outlets
 must(/href="https:\/\/(?:sifted\.eu|www\.axios\.com|www\.forbes\.com)\/[^"]*"/g,'href="#"','press links');
 const dec=s=>s.replace(/&#x27;/g,"'").replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&nbsp;/g,'\u00a0').replace(/&amp;/g,'&');
@@ -124,6 +133,7 @@ h=h.replace('<html>','<html lang="ru" data-preview-baked="ru">');
 // __NEXT_DATA__ news (press block)
 h=h.replace(/(<script id="__NEXT_DATA__" type="application\/json">)([\s\S]*?)(<\/script>)/,(m,a,j,b)=>{const data=JSON.parse(j);
   for(const n of data.props.pageProps.news||[]){for(const k of ['source','title','date'])if(plain.has(n[k])){unused.delete(n[k]);n[k]=plain.get(n[k])}n.href='#'}
+  const ll=data.props.pageProps.logoLists||{};for(const k in ll)ll[k]=ll[k].map(()=>({name:'Логотип клиента',src:LOGO_PH,width:600,height:300,caseStudyUrl:null}));
   return a+JSON.stringify(data).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026')+b});
 fs.writeFileSync(path.join(root,'home/index.html'),h);
 console.log(log.join('\n'));
