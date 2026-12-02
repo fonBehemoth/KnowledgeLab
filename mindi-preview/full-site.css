@@ -125,8 +125,8 @@ main .film video{display:block;width:100%;height:auto}
 .site-directory section{display:grid;gap:.65rem}.site-directory strong{margin-bottom:.4rem}
 [data-section="home"] .deploy-story:has(.control-cards){display:block}
 .control-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:2rem}
-.control-cards a{display:block;padding:clamp(20px,3vw,42px);border-radius:18px;background:#2996bb16;color:inherit;text-decoration:none}
-.control-cards a:nth-child(2){background:#dbab351c}.control-cards a:nth-child(3){background:#ae94eb21}
+.control-cards a{display:block;padding:clamp(20px,3vw,42px);border-radius:18px;background:#0f89f625;border-top:3px solid #0f89f6;color:inherit;text-decoration:none}
+.control-cards a:nth-child(2){background:#f5a62326;border-top-color:#f5a623}.control-cards a:nth-child(3){background:#0f89f613;border-top-color:#0f89f6}
 .control-cards a:hover,.control-cards a:focus-visible{outline:2px solid currentColor}
 .closing-panel{box-sizing:border-box;background:#122331;color:#f7fbff;text-align:center;padding:clamp(52px,8vw,130px) 24px;border-radius:20px}
 .closing-panel h2{margin:0 auto 24px;max-width:18ch}.closing-panel a{display:inline-block;background:#1486eb;color:white;padding:12px 22px;border-radius:8px}
