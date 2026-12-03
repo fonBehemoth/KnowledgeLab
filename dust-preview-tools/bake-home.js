@@ -52,6 +52,8 @@ function replaceLogoComponent(file){
 }
 
 const FLOW='/KnowledgeLab/dust-preview/media/mindi-flow.png';
+// tab "Engineering": picture with the @engHelp agent, Dust logo replaced by MINDI (2026-12-03)
+const ENG='/KnowledgeLab/dust-preview/media/engineering-mindi.jpg';
 const PH='/KnowledgeLab/dust-preview/static/landing/people/client-placeholder.svg';
 const LOGO_PH='/KnowledgeLab/dust-preview/static/landing/home/client-logo-placeholder.svg';
 const LOGOS=Array.from({length:12},()=>({name:'Логотип клиента',src:LOGO_PH,width:600,height:300,caseStudyUrl:null}));
@@ -72,6 +74,7 @@ bakeChunk(C942,R942,[
   // owner's remarks 2026-12-02: diagram with the MINDI symbol, MINDI collaboration picture,
   // neutral photo placeholder instead of real people, press fallback list without real outlets
   ['/KnowledgeLab/dust-preview/static/landing/home/coordinated-flow.png',FLOW],
+  ['/KnowledgeLab/dust-preview/static/landing/functions/engineering.jpg',ENG],
   ['/static/landing/home/team-sport-collab.svg','/static/landing/home/team-mindi-collab.svg'],
   ...PEOPLE.map(p=>['/KnowledgeLab/dust-preview/static/landing/people/'+p,PH]),
   // client logo strip: neutral placeholders instead of real company logos (owner 2026-12-03)
@@ -94,6 +97,7 @@ function must(re,rep,label){const n=(h.match(re)||[]).length;if(!n)throw new Err
 must(/<li><a role="menuitem"[^>]*href="[^"]*\/chrome-extension\/">Chrome Extension<\/a><\/li>/g,'','chrome menu item');
 must(/<a href="[^"]*\/chrome-extension\/">(?:<span[^>]*>)+Chrome Extension(?:<\/span>)+<\/a>/g,'','chrome footer link');
 // Zendesk diagram with the MINDI symbol
+must(/(<img alt="Engineering team workflow[^"]*"[^>]*?) sizes="[^"]*" srcset="[^"]*" src="[^"]*"/g,'$1 src="'+ENG+'"','engineering tab picture');
 must(/(<img alt="Dust coordinating a Zendesk ticket[^>]*?) srcset="[^"]*" src="[^"]*"/g,'$1 src="'+FLOW+'"','flow diagram');
 // collaboration picture without Dust
 must(/\/static\/landing\/home\/team-sport-collab\.svg/g,'/static/landing/home/team-mindi-collab.svg','collab picture');

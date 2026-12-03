@@ -21,31 +21,31 @@ img.mindi-logo { max-width: none !important; width: auto !important; object-fit:
 img.mindi-logo.h-\[24px\] { height: 36px !important; }
 img.mindi-logo.h-6 { height: 28px !important; }
 
-/* ---- Trust cards (presentation palette: ice blue / amber / slate) ---- */
-.grid:has(> div > header > svg[viewBox="0 0 77 100"]) > div:nth-child(1) { background: #EAF3FA !important; }
-.grid:has(> div > header > svg[viewBox="0 0 77 100"]) > div:nth-child(2) { background: #FFF4E1 !important; }
-.grid:has(> div > header > svg[viewBox="0 0 77 100"]) > div:nth-child(3) { background: #EBEFF3 !important; }
+/* ---- Trust cards: colours of the MINDI presentation (output/pdf/build_mindi_presentation.py), recoloured 2026-12-03 ---- */
+.grid:has(> div > header > svg[viewBox="0 0 77 100"]) > div:nth-child(1) { background: #DFF1FB !important; }
+.grid:has(> div > header > svg[viewBox="0 0 77 100"]) > div:nth-child(2) { background: color-mix(in oklab, #D99A41 14%, #fff) !important; }
+.grid:has(> div > header > svg[viewBox="0 0 77 100"]) > div:nth-child(3) { background: #F1F4F6 !important; }
 
 /* lock icons: base + shackle (light) / body (strong) */
-.grid > div:nth-child(1) > header > svg path:nth-child(1) { fill: #B9D9F0 !important; }
-.grid > div:nth-child(1) > header > svg path:nth-child(2) { stroke: #B9D9F0 !important; }
-.grid > div:nth-child(1) > header > svg path:nth-child(3) { fill: #3A7CB8 !important; }
-.grid > div:nth-child(2) > header > svg path:nth-child(1) { fill: #F9D89B !important; }
-.grid > div:nth-child(2) > header > svg path:nth-child(2) { stroke: #F9D89B !important; }
-.grid > div:nth-child(2) > header > svg path:nth-child(3) { fill: #E8A23A !important; }
-.grid > div:nth-child(3) > header > svg path:nth-child(1) { fill: #C5D2DE !important; }
-.grid > div:nth-child(3) > header > svg path:nth-child(2) { stroke: #C5D2DE !important; }
-.grid > div:nth-child(3) > header > svg path:nth-child(3) { fill: #3F5469 !important; }
+.grid > div:nth-child(1) > header > svg path:nth-child(1) { fill: #B9DBEA !important; }
+.grid > div:nth-child(1) > header > svg path:nth-child(2) { stroke: #B9DBEA !important; }
+.grid > div:nth-child(1) > header > svg path:nth-child(3) { fill: #0F89F6 !important; }
+.grid > div:nth-child(2) > header > svg path:nth-child(1) { fill: color-mix(in oklab, #D99A41 45%, #fff) !important; }
+.grid > div:nth-child(2) > header > svg path:nth-child(2) { stroke: color-mix(in oklab, #D99A41 45%, #fff) !important; }
+.grid > div:nth-child(2) > header > svg path:nth-child(3) { fill: #D99A41 !important; }
+.grid > div:nth-child(3) > header > svg path:nth-child(1) { fill: #D6E1E8 !important; }
+.grid > div:nth-child(3) > header > svg path:nth-child(2) { stroke: #D6E1E8 !important; }
+.grid > div:nth-child(3) > header > svg path:nth-child(3) { fill: #364854 !important; }
 
 /* numbers 01/02/03 */
-.grid > div:nth-child(1) > header span:first-child { color: #3A7CB8 !important; }
-.grid > div:nth-child(2) > header span:first-child { color: #E8741A !important; }
-.grid > div:nth-child(3) > header span:first-child { color: #3F5469 !important; }
+.grid > div:nth-child(1) > header span:first-child { color: #0F89F6 !important; }
+.grid > div:nth-child(2) > header span:first-child { color: #F58A24 !important; }
+.grid > div:nth-child(3) > header span:first-child { color: #364854 !important; }
 
 /* bullets and row hover */
-.grid > div:nth-child(1) > ul > li > span:first-child { background: #3A7CB8 !important; }
-.grid > div:nth-child(2) > ul > li > span:first-child { background: #E8A23A !important; }
-.grid > div:nth-child(3) > ul > li > span:first-child { background: #3F5469 !important; }
+.grid > div:nth-child(1) > ul > li > span:first-child { background: #0F89F6 !important; }
+.grid > div:nth-child(2) > ul > li > span:first-child { background: #D99A41 !important; }
+.grid > div:nth-child(3) > ul > li > span:first-child { background: #364854 !important; }
 .grid > div:nth-child(1) > ul > li:hover { background: rgba(185,217,240,.35) !important; }
 .grid > div:nth-child(2) > ul > li:hover { background: rgba(249,216,155,.35) !important; }
 .grid > div:nth-child(3) > ul > li:hover { background: rgba(197,210,222,.40) !important; }
@@ -58,15 +58,15 @@ li:has(> a[href*="/chrome-extension"]), a[href*="/chrome-extension"] { display: 
 /* Home, «Единая система»: numbers 01–04 in presentation colours
    (brand blue from preview/branding.css, orange / amber / slate from the palette above) */
 html[data-preview-baked] .grid > div:nth-child(1) > article span.font-mono.text-2xl { color: #0F89F6 !important; }
-html[data-preview-baked] .grid > div:nth-child(2) > article span.font-mono.text-2xl { color: #E8741A !important; }
-html[data-preview-baked] .grid > div:nth-child(3) > article span.font-mono.text-2xl { color: #E8A23A !important; }
-html[data-preview-baked] .grid > div:nth-child(4) > article span.font-mono.text-2xl { color: #3F5469 !important; }
+html[data-preview-baked] .grid > div:nth-child(2) > article span.font-mono.text-2xl { color: #F58A24 !important; }
+html[data-preview-baked] .grid > div:nth-child(3) > article span.font-mono.text-2xl { color: #D99A41 !important; }
+html[data-preview-baked] .grid > div:nth-child(4) > article span.font-mono.text-2xl { color: #364854 !important; }
 
 /* Home, «Командная работа» tabs: list markers in the same four colours */
 html[data-preview-baked] li.flex.items-start.gap-5.py-5 > span:first-child > [aria-hidden="true"] { color: #0F89F6 !important; }
-html[data-preview-baked] li.flex.items-start.gap-5.py-5:nth-child(4n+2) > span:first-child > [aria-hidden="true"] { color: #E8741A !important; }
-html[data-preview-baked] li.flex.items-start.gap-5.py-5:nth-child(4n+3) > span:first-child > [aria-hidden="true"] { color: #E8A23A !important; }
-html[data-preview-baked] li.flex.items-start.gap-5.py-5:nth-child(4n+4) > span:first-child > [aria-hidden="true"] { color: #3F5469 !important; }
+html[data-preview-baked] li.flex.items-start.gap-5.py-5:nth-child(4n+2) > span:first-child > [aria-hidden="true"] { color: #F58A24 !important; }
+html[data-preview-baked] li.flex.items-start.gap-5.py-5:nth-child(4n+3) > span:first-child > [aria-hidden="true"] { color: #D99A41 !important; }
+html[data-preview-baked] li.flex.items-start.gap-5.py-5:nth-child(4n+4) > span:first-child > [aria-hidden="true"] { color: #364854 !important; }
 
 /* Home, card 03: the hover video lists model vendors (Gpt, Claude, Mistral, Gemini) and is not
    shown; the program works on a local model (owner 2026-12-03). */

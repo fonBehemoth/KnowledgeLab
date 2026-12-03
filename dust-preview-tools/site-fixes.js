@@ -1,6 +1,7 @@
 // Site-wide fixes for the dust-preview replica (2026-12-03, owner's decision).
-// Links to the Dust documentation and the Dust blog in the nav "Resources" menu and the footer:
+// 1) Links to the Dust documentation and the Dust blog in the nav "Resources" menu and the footer:
 // the blog points to the replica's own /blog page, the documentation links (no own page) to "#".
+// 2) Every page links mindi-palette.css (MINDI presentation colours).
 // Usage: node dust-preview-tools/site-fixes.js  (from output/github-web-demo; idempotent)
 // bake-home.js and bake-product.js call fixHtml/fixChunk on the pages they write.
 const fs=require('fs'),path=require('path');
@@ -21,6 +22,8 @@ function fixHtml(h){
   h=h.replace(/<a target="_blank" (role="menuitem" class="[^"]*") href="https:\/\/docs\.dust\.tt\/docs\/(?:intro|use-cases)">/g,'<a $1 href="#">');
   h=h.replace(/<a target="_blank" (role="menuitem" class="[^"]*") href="\/KnowledgeLab\/dust-preview\/blog\/">/g,'<a $1 href="/KnowledgeLab/dust-preview/blog/">');
   h=h.replace(/<a target="_blank" href="https:\/\/docs\.dust\.tt">/g,'<a href="#">');
+  // MINDI presentation colours (dust-preview/mindi-palette.css, made by make-palette.js), after the site CSS
+  if(!h.includes('mindi-palette.css')&&h.includes('</head>'))h=h.replace('</head>','<link rel="stylesheet" href="/KnowledgeLab/dust-preview/mindi-palette.css"/></head>');
   return h;
 }
 module.exports={fixChunk,fixHtml};
