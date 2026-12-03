@@ -1,0 +1,51 @@
+{
+  "_note": "Russian text for dust-preview/home/product (2026-12-03). Wording checked against PROGRAM_GUIDE.md: claims about Dust features without confirmed MINDI counterparts are written neutrally or dropped; see the report to the owner for the list. Keys are the English source strings; nav, footer and cookie strings come from home.ru.json.",
+
+  "Dust": "MINDI",
+  " | Dust": " | MINDI",
+  "Dust Product: AI Agents That Know Your Company": "Продукт MINDI: ИИ-агенты, которые знают вашу компанию",
+  "MINDI Product: AI Agents That Know Your Company": "Продукт MINDI: ИИ-агенты, которые знают вашу компанию",
+  "Discover how Dust AI agents access your company knowledge, integrate with your tools, and help teams work smarter. Secure, customizable, and enterprise-ready.": "Узнайте, как агенты MINDI работают со знаниями вашей компании, подключаются к вашим системам и помогают командам работать эффективнее.",
+  "Discover how MINDI AI agents access your company knowledge, integrate with your tools, and help teams work smarter. Secure, customizable, and enterprise-ready.": "Узнайте, как агенты MINDI работают со знаниями вашей компании, подключаются к вашим системам и помогают командам работать эффективнее.",
+
+  "Multiplayer AI for ": "Многопользовательский ИИ для ",
+  "Multiplayer AI for": "Многопользовательский ИИ для",
+  "Dust is multiplayer, multi-model AI that gives digital teams of people and agents a single place to work together in parallel, with shared knowledge, tools, and skills, and governed by design.": "MINDI — многопользовательский ИИ, который даёт цифровым командам из людей и агентов единое место для параллельной работы с общими знаниями, инструментами и навыками под управлением компании.",
+  "Contact Sales": "Связаться с отделом продаж",
+  "Try Dust Now": "Попробовать MINDI",
+
+  "Bring teams, models, and systems together around the work": "Объедините команды и системы вокруг общей работы",
+  "Dust chat interface with conversation history, projects, and an agent ready to help": "Окно чата MINDI с историей переписки, проектами и агентом, готовым помочь",
+
+  "Multiplayer AI built for real, cross-functional work": "Многопользовательский ИИ для реальной работы между отделами",
+  "Company knowledge, search, and MCPs": "Знания компании и поиск",
+  "Put a deep understanding of how your company works, through semantic search and 70+ out-of-the-box MCP connectors, into action.": "Используйте в работе понимание того, как устроена ваша компания, — через поиск по её материалам и подключённым источникам.",
+  "Human-agent collaboration": "Совместная работа людей и агентов",
+  "Orchestrate complex work across digital teams of people and agents using Pods and Frames, powered by a shared virtual computer and automations.": "Координируйте сложную работу цифровых команд из людей и агентов.",
+  "Composable workflows that compound with use": "Процессы из готовых блоков",
+  "Execute structured and unstructured work using reusable, governable AI skills, agents, and memory that compound with use.": "Выполняйте структурированную и неструктурированную работу с помощью повторно используемых и управляемых навыков ИИ и агентов.",
+
+  "Use any model, switch any time, and control your data": "Локальная модель и контроль над данными",
+  "Model flexibility without lock-in": "Локальная модель",
+  "Build custom agents with 20+ frontier and open-source models from OpenAI, Anthropic, Google, Mistral, and more. Choose the right model for each workflow and switch as your needs change.": "Агенты работают на локальной модели внутри программы MINDI.",
+  "Performance with cost visibility": "Прозрачность затрат",
+  "Credit-based pricing and usage analytics by agent and model show what each workflow costs, helping you balance performance and efficiency with spend.": "Аналитика использования по агентам показывает, во что обходится каждый процесс, и помогает соотносить результат с затратами.",
+  "AI sovereignty": "Данные под вашим контролем",
+  "Protect your company's data from vendor lock-in and geopolitical risk by controlling where it is processed and which model providers you rely on.": "Модель работает локально, а в корпоративном варианте серверная часть размещается на серверах вашей компании.",
+
+  "Govern AI usage and costs across people and agents": "Управляйте использованием ИИ и затратами — для людей и агентов",
+  "Security and access controls": "Безопасность и контроль доступа",
+  "Control access to data, tools, and systems across teams of people and agents. Use Spaces and Groups to define permissions, with audit logs to track activity.": "Управляйте доступом людей и агентов к данным, инструментам и системам. Права задаются для сотрудников и групп, а журнал аудита фиксирует действия.",
+  "AI observability and analytics": "Аналитика использования ИИ",
+  "Track and manage AI usage and adoption across the organization with analytics that show how agents and models are being used over time.": "Отслеживайте использование и внедрение ИИ в компании с помощью аналитики, которая показывает, как работают агенты.",
+  "Cost control": "Контроль затрат",
+  "Measure ROI, forecast consumption, and manage AI costs. Use programmatic rate limits to control automated usage and manage a shared credit pool across teams and workflows.": "Оценивайте отдачу, прогнозируйте потребление и управляйте затратами на ИИ.",
+  "Security": "Безопасность",
+
+  "Capabilities built for AI Operator": "Возможности для ИИ-операторов",
+  "Pods": "Общие пространства",
+  "Persistent shared workspace where humans and agents collaborate around any topic, project, or initiative. Shared conversations, tasks, files and agents, all in one place.": "Постоянное общее пространство, где люди и агенты работают вместе над темой, проектом или инициативой. Общие переписки, задачи, файлы и агенты — в одном месте.",
+  "Learn more": "Подробнее",
+  "Self-improving skills": "Навыки, которые улучшаются",
+  "Skills that get smarter with every use. As your team runs agents, the system learns and improves, compounding your organization's intelligence over time without any manual effort.": "Навыки, которые совершенствуются с каждым использованием: по мере работы агентов система учится и накапливает опыт компании без ручной настройки."
+}
