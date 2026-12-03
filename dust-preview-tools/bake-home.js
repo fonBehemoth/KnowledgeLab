@@ -5,7 +5,7 @@
 // - Rewrites dust-preview/home/index.html: Russian text, MINDI logo, theme CSS in <head>,
 //   script tags pointing at the Russian chunks, flag that turns off runtime translation.
 // Writes a review log of every JS replacement with its code context to stdout.
-const fs=require('fs'),path=require('path');const {lits}=require('./tok.js');
+const fs=require('fs'),path=require('path');const {fixChunk,fixHtml}=require('./site-fixes.js');const {lits}=require('./tok.js');
 const root=path.resolve(__dirname,'..','dust-preview');const CH=path.join(root,'_next/static/chunks');
 const dictRaw=JSON.parse(fs.readFileSync(path.join(__dirname,'home.ru.json'),'utf8'));delete dictRaw._note;
 const plain=new Map(),ctx=new Map();
@@ -31,7 +31,7 @@ function bakeChunk(name,outName,extra){
   src=out+src.slice(pos);
   // 2) raw substrings inside HTML/SVG strings
   for(const [a,b] of extra){if(a instanceof RegExp){if(!a.test(src))throw new Error('raw not found in '+name+': '+a);src=src.replace(a,()=>b);log.push(name.slice(0,4)+' | RAW re [['+a.source.slice(0,40)+']]');continue}const n=src.split(a).length-1;if(n<1)throw new Error('raw not found in '+name+': '+a);src=src.split(a).join(b);log.push(name.slice(0,4)+' | RAW x'+n+' [['+a+']]')}
-  fs.writeFileSync(path.join(CH,outName),src);
+  fs.writeFileSync(path.join(CH,outName),fixChunk(src));
 }
 
 // Logo component in 1477: <svg viewBox="0 0 96 24"> -> <img mindi-logo>
@@ -60,6 +60,8 @@ const PEOPLE=['quote-testimonial.png','shashank-khanna.png','ryan-wang.png','mat
 const PRESS_FALLBACK=/let T=\[\{source:"VIBESCALING PODCAST"[\s\S]*?\}\];/;
 const C942='942-b17bc0fb140a3e40.js',C1477='1477-876c99518da833d2.js',R942='942-home-ru.js',R1477='1477-home-ru.js';
 bakeChunk(C942,R942,[
+  // link-preview image used by next/head after hydration (2026-12-03)
+  ['"https://dust.tt/static/og_image.png"','"https://fonbehemoth.github.io/KnowledgeLab/dust-preview/static/mindi-logo.png"'],
   ['class="room-label" x="14" y="3">Engineering<','class="room-label" x="14" y="3">Разработка<'],
   ['class="room-label" x="14" y="3">Marketing<','class="room-label" x="14" y="3">Маркетинг<'],
   ['class="room-label" x="14" y="3">Support<','class="room-label" x="14" y="3">Поддержка<'],
@@ -135,7 +137,7 @@ h=h.replace(/(<script id="__NEXT_DATA__" type="application\/json">)([\s\S]*?)(<\
   for(const n of data.props.pageProps.news||[]){for(const k of ['source','title','date'])if(plain.has(n[k])){unused.delete(n[k]);n[k]=plain.get(n[k])}n.href='#'}
   const ll=data.props.pageProps.logoLists||{};for(const k in ll)ll[k]=ll[k].map(()=>({name:'Логотип клиента',src:LOGO_PH,width:600,height:300,caseStudyUrl:null}));
   return a+JSON.stringify(data).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026')+b});
-fs.writeFileSync(path.join(root,'home/index.html'),h);
+fs.writeFileSync(path.join(root,'home/index.html'),fixHtml(h));
 console.log(log.join('\n'));
 console.log('\n--- HTML text not translated:\n'+[...htmlMiss].join('\n'));
 console.log('\n--- dictionary keys never used:\n'+[...unused].join('\n'));

@@ -5,7 +5,7 @@
 // the page chunk. Header/footer use the Russian shared chunks made by bake-home.js
 // (1477-home-ru.js, 1245-home-ru.js): run bake-home.js first.
 // Dictionary: product.ru.json on top of home.ru.json (nav, footer, cookie banner).
-const fs=require('fs'),path=require('path');const {lits}=require('./tok.js');
+const fs=require('fs'),path=require('path');const {fixHtml}=require('./site-fixes.js');const {lits}=require('./tok.js');
 const root=path.resolve(__dirname,'..','dust-preview');const CH=path.join(root,'_next/static/chunks');
 const load=f=>{const d=JSON.parse(fs.readFileSync(path.join(__dirname,f),'utf8'));delete d._note;return d};
 const dictRaw={...load('home.ru.json'),...load('product.ru.json')};
@@ -85,7 +85,7 @@ for(const [a,b] of [['1477-876c99518da833d2.js','1477-home-ru.js'],['1245-488eba
   const n=h.split('/_next/static/chunks/'+a).length-1;if(n!==1)throw new Error('script tag for '+a+': '+n);h=h.split('/_next/static/chunks/'+a).join('/_next/static/chunks/'+b)}
 if(!h.includes('mindi-theme.css'))h=h.replace('</head>','<link rel="stylesheet" href="/KnowledgeLab/dust-preview/mindi-theme.css"/></head>');
 if(!h.includes('<html>'))throw new Error('html tag');h=h.replace('<html>','<html lang="ru" data-preview-baked="ru">');
-fs.writeFileSync(path.join(root,'home/product/index.html'),h);
+fs.writeFileSync(path.join(root,'home/product/index.html'),fixHtml(h));
 console.log(log.join('\n'));
 console.log('\n--- HTML text not translated:\n'+[...miss].join('\n'));
 console.log('\n--- product.ru.json keys never used:\n'+[...productKeys].filter(k=>!used.has(k)).join('\n'));
