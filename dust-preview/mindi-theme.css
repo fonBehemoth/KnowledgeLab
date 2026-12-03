@@ -71,3 +71,11 @@ html[data-preview-baked] li.flex.items-start.gap-5.py-5:nth-child(4n+4) > span:f
 /* Home, card 03: the hover video lists model vendors (Gpt, Claude, Mistral, Gemini) and is not
    shown; the program works on a local model (owner 2026-12-03). */
 html[data-preview-baked] div:has(> video[src*="best-model"]) { display: none !important; }
+
+/* Dust links removed from the "Resources" menu and the footer on every page (owner's decision 2026-12-03):
+   events, Slack community, GitHub repository; and the "We're hiring" button on the home page */
+li:has(> a[href="https://app.getcontrast.io/dust"]), a[href="https://app.getcontrast.io/dust"],
+li:has(> a[href="https://lu.ma/dust"]), a[href="https://lu.ma/dust"],
+li:has(> a[href="https://dust-community.tightknit.community/join"]), a[href="https://dust-community.tightknit.community/join"],
+li:has(> a[href="https://github.com/dust-tt/dust"]), a[href="https://github.com/dust-tt/dust"],
+a[href$="dust.tt/jobs"], a[aria-label="Мы нанимаем →"] { display: none !important; }

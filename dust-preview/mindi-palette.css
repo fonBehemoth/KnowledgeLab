@@ -3,6 +3,9 @@
    Mapping: blue, indigo, purple, violet -> #0F89F6; green, emerald, lime, teal, cyan -> #4AC7DB;
    golden, yellow -> #D99A41; orange, red, rose, pink -> #F58A24; stone, gray, slate -> presentation greys
    (#F5F7F8, #F1F4F6, #E2E7EB, #D6E1E8, #99AEBB, #687985, #364854). */
+/* the site is shown in the light theme only (owner, 2026-12-03) */
+:root { color-scheme: light; }
+
 :root {
   --color-blue-100: #DFF1FB;
   --color-blue-200: #B9DBEA;
