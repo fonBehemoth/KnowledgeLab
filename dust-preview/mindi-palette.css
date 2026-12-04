@@ -308,3 +308,6 @@ html body .dust-floor-host .roof-colored { stroke: color-mix(in oklab, #364854 1
 [stroke="#2A3241" i] { stroke: color-mix(in oklab, #687985 5%, #364854) !important; }
 [style*="linear-gradient(125deg, #FFF1F7 0.54%, #FFC3DF 100%)" i] { background-image: linear-gradient(125deg, color-mix(in oklab, #F58A24 6%, #fff) 0.54%, color-mix(in oklab, #F58A24 45%, #fff) 100%) !important; }
 [style*="linear-gradient(125deg, #E9F7FF 0.54%, #9FDBFF 100%)" i] { background-image: linear-gradient(125deg, color-mix(in oklab, #0F89F6 6%, #fff) 0.54%, #B9DBEA 100%) !important; }
+
+/* site-wide layout: phone header without the cut-off "try for free" button (owner, 2026-12-04) */
+@media (max-width: 879px) { div.flex-grow.justify-end.xs\:gap-4 > button { display: none !important; } }
