@@ -209,7 +209,7 @@
   "Case study": "Кейс",
 
   "Agents with company context": "Агенты, которые знают контекст компании",
-  "Connect Dust to 70+ connectors, including Slack, Notion, Google Drive, GitHub, Salesforce, and Zendesk. Give agents the context they need to get work done.": "Подключите MINDI к учётным и рабочим системам компании: 1С, SAP, ERP, WMS, CRM, Битрикс24, amoCRM, МойСклад, почте, хранилищам документов и BI. Дайте агентам контекст, необходимый для работы.",
+  "Connect Dust to 70+ connectors, including Slack, Notion, Google Drive, GitHub, Salesforce, and Zendesk. Give agents the context they need to get work done.": "Подключите MINDI к учётным и рабочим системам компании: 1С, SAP, ERP, WMS, CRM, Битрикс24, amoCRM, МойСклад, почте, хранилищам документов и BI. Дайте агентам контекст, необходимый для работы. Подключаем под заказчика.",
   "Multiplayer AI for cross-functional work": "Многопользовательский ИИ для работы между отделами",
   "Bring people and agents into the same workflow. Dust helps teams coordinate complex work across departments using shared context, reusable skills, connected tools, and human review.": "Объедините людей и агентов в одном рабочем процессе. MINDI помогает командам координировать сложную работу между отделами с помощью общего контекста, повторно используемых навыков, подключённых инструментов и проверки людьми.",
   "Model flexibility": "Локальная модель",

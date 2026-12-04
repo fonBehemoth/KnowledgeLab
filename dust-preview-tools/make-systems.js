@@ -56,6 +56,10 @@ SYS.forEach(([name,g,c,x,y,TW])=>{
     `<g transform="translate(22 24) scale(1.5)" fill="none" stroke="${c}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${G[g]}</g>`+
     `<text x="80" y="${TH/2+8}" font-size="${name.length>12?19:24}" font-weight="600" fill="${INK}">${esc(name)}</text></g>`);
 });
+// caption under MINDI (owner 2026-12-04: the connections are set up for each customer)
+const CAP='Подключаем под заказчика',cw=262,cyc=568;
+o.push(`<g filter="url(#sh)"><rect x="${cx-cw/2}" y="${cyc}" width="${cw}" height="40" rx="20" fill="#fff" stroke="${BLUE}" stroke-opacity=".5" stroke-width="1.2"/></g>`);
+o.push(`<text x="${cx}" y="${cyc+26}" text-anchor="middle" font-size="18" font-weight="600" fill="${BLUE}">${CAP}</text>`);
 o.push('</svg>');
 const out=path.join(root,'dust-preview/static/landing/home/mindi-systems.svg');
 fs.writeFileSync(out,o.join('\n')+'\n');console.log('written',out,fs.statSync(out).size,'bytes');
