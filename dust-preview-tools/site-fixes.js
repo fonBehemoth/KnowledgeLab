@@ -25,6 +25,9 @@ const CHUNK_RAW=[
   // owner 2026-12-04 («видео Dust … убрать»): the hover videos of the four home cards are Dust videos
   // (one lists other companies' models) -> a picture of the MINDI program in the same place
   ['(0,a.jsx)("video",{ref:s,src:t.hoverVideoSrc,muted:!0,loop:!0,playsInline:!0,preload:"metadata",className:','(0,a.jsx)("img",{src:t.hoverVideoSrc,alt:"",className:'],
+  // icon links rendered by next/head after hydration: the same version parameter as in fixHtml
+  ...['favicon','AppIcon','AppIcon_60','AppIcon_76','AppIcon_120','AppIcon_152','AppIcon_167','AppIcon_180','AppIcon_192','AppIcon_228']
+    .map(n=>['"/KnowledgeLab/dust-preview/static/'+n+'.png"','"/KnowledgeLab/dust-preview/static/'+n+'.png?v=mindi2"']),
   ...Object.entries(HOVER).map(([v,p])=>['hoverVideoSrc:"'+LANDING+'home/features/'+v+'.mp4"','hoverVideoSrc:"'+p+'"'])
 ];
 function fixChunk(src){for(const [a,b] of CHUNK_RAW)src=src.split(a).join(b);return src}
@@ -39,6 +42,9 @@ function fixHtml(h){
   h=h.replace(/( aria-label="Войти"| aria-label="Sign in")? href="https:\/\/dust\.tt\/api\/workos\/login\?returnTo=%2Fapi%2Flogin"/g,'$1 href="#"');
   // home cards 01-04: picture of the program instead of the Dust hover video (the markup React renders)
   h=h.replace(/<video src="\/KnowledgeLab\/dust-preview\/static\/landing\/home\/features\/([a-z-]+)\.mp4" muted="" loop="" playsinline="" preload="metadata" (class="[^"]*")><\/video>/g,(m,v,c)=>HOVER[v]?'<img src="'+HOVER[v]+'" alt="" '+c+'/>':m);
+  // tab and home-screen icons: same file names as the former Dust icons, so browsers kept showing the cached
+  // Dust icon (owner 2026-12-04: «фавикон на сайте не убрал»); a version parameter makes them load the MINDI files
+  h=h.replace(/(href="\/KnowledgeLab\/dust-preview\/static\/(?:favicon|AppIcon(?:_\d+)?)\.png)"/g,'$1?v=mindi2"');
   // Dust's Datadog monitoring loader (loads a third-party script; its config lists dust.tt addresses)
   h=h.replace(/<script id="datadog-rum"[\s\S]*?<\/script>/,'');
   // MINDI presentation colours (dust-preview/mindi-palette.css, made by make-palette.js), after the site CSS
