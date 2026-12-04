@@ -162,3 +162,10 @@ html.mindi-gallery-open { overflow: hidden; }
   .mindi-gallery__thumbs { grid-template-columns: repeat(2, 1fr); }
   .mindi-gallery__caption { margin: 12px 0; }
 }
+
+/* «Единая система…», cards 01-04 (owner 2026-12-04: «блоки нужно подравнять»): a 2x2 grid of separate
+   rounded cards of equal height with equal gaps (one column on phones); texts and colours unchanged */
+html[data-preview-baked] .grid:has(> div > article.group) { gap: 16px !important; background: transparent !important; overflow: visible !important; }
+@media (min-width: 768px) { html[data-preview-baked] .grid:has(> div > article.group) { gap: 20px !important; grid-auto-rows: 1fr; } }
+html[data-preview-baked] .grid > div:has(> article.group) { display: flex; }
+html[data-preview-baked] .grid > div > article.group { flex: 1 1 auto; border-radius: 24px; }
