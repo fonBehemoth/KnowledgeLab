@@ -209,7 +209,7 @@
   "Case study": "Кейс",
 
   "Agents with company context": "Агенты, которые знают контекст компании",
-  "Connect Dust to 70+ connectors, including Slack, Notion, Google Drive, GitHub, Salesforce, and Zendesk. Give agents the context they need to get work done.": "Подключите MINDI к 70+ источникам, включая Slack, Notion, Google Drive, GitHub, Salesforce и Zendesk. Дайте агентам контекст, необходимый для работы.",
+  "Connect Dust to 70+ connectors, including Slack, Notion, Google Drive, GitHub, Salesforce, and Zendesk. Give agents the context they need to get work done.": "Подключите MINDI к учётным и рабочим системам компании: 1С, SAP, ERP, WMS, CRM, Битрикс24, amoCRM, МойСклад, почте, хранилищам документов и BI. Дайте агентам контекст, необходимый для работы.",
   "Multiplayer AI for cross-functional work": "Многопользовательский ИИ для работы между отделами",
   "Bring people and agents into the same workflow. Dust helps teams coordinate complex work across departments using shared context, reusable skills, connected tools, and human review.": "Объедините людей и агентов в одном рабочем процессе. MINDI помогает командам координировать сложную работу между отделами с помощью общего контекста, повторно используемых навыков, подключённых инструментов и проверки людьми.",
   "Model flexibility": "Локальная модель",
@@ -219,11 +219,11 @@
 
   "Self-improving AI": "Самосовершенствующийся ИИ",
   "One system for your company's AI work": "Единая система для работы компании с ИИ",
-  "Dust brings your systems, models, and teams together so agents can coordinate complex work across your company. Teams get the flexibility to build and adapt agents, with the security and control enterprise AI requires.": "MINDI объединяет ваши системы, модели и команды, чтобы агенты могли координировать сложную работу по всей компании. Команды получают свободу создавать и адаптировать агентов, а также безопасность и контроль, которых требует корпоративный ИИ.",
+  "Dust brings your systems, models, and teams together so agents can coordinate complex work across your company. Teams get the flexibility to build and adapt agents, with the security and control enterprise AI requires.": "MINDI объединяет ваши системы, модель работы компании, специалистов и команды, чтобы агенты могли координировать сложную работу и взаимодействовать со всей компанией. Команды получают свободу создавать, обучать и адаптировать агентов, а также безопасность и контроль, которых требует корпоративный ИИ.",
   "See Dust in action": "MINDI в действии",
   "AI that uses your context to do real work": "ИИ, который использует ваш контекст для реальной работы",
-  "Most AI tools can retrieve a message from Slack or a record from your CRM. Dust brings the relevant context together across Slack, CRM, docs, and other company systems, so agents can answer with the full picture and take action.": "Большинство ИИ-инструментов умеют найти сообщение в Slack или запись в CRM. MINDI собирает нужный контекст из Slack, CRM, документов и других систем компании, чтобы агенты отвечали с учётом полной картины и действовали.",
-  "Dust coordinating a Zendesk ticket through classification, CRM update, and reply": "MINDI ведёт тикет Zendesk через классификацию, обновление CRM и ответ",
+  "Most AI tools can retrieve a message from Slack or a record from your CRM. Dust brings the relevant context together across Slack, CRM, docs, and other company systems, so agents can answer with the full picture and take action.": "Инструменты MINDI находят данные и записи во всех ваших системах: почте, CRM, ERP, WMS, 1С, бухгалтерии, BI и хранилищах документов. MINDI собирает нужный контекст, анализируя данные из документов и систем компании, чтобы агенты отвечали и выполняли задачи с учётом полной картины и действовали по заданным правилам.",
+  "Dust coordinating a Zendesk ticket through classification, CRM update, and reply": "Учётные и аналитические системы компании, подключённые к MINDI",
 
   "Dust is the most impactful software we've adopted since building Clay.": "Здесь будет отзыв клиента.",
   "We used to do the work. Now we build the agents that do it.": "Здесь будет отзыв клиента.",
@@ -236,7 +236,7 @@
 
   "Team collaboration": "Командная работа",
   "Work that moves between people and AI": "Работа, которая переходит от людей к ИИ и обратно",
-  "Dust gives people and agents shared access to company knowledge, connected tools, conversations, and notifications. People guide the work, while agents handle repeatable tasks across teams. That is what we mean by multiplayer AI: shared work between people, agents, and the systems they use.": "MINDI даёт людям и агентам общий доступ к знаниям компании, подключённым инструментам, переписке и уведомлениям. Люди направляют работу, а агенты берут на себя повторяющиеся задачи в разных командах. Именно это мы называем многопользовательским ИИ: общая работа людей, агентов и систем, которыми они пользуются.",
+  "Dust gives people and agents shared access to company knowledge, connected tools, conversations, and notifications. People guide the work, while agents handle repeatable tasks across teams. That is what we mean by multiplayer AI: shared work between people, agents, and the systems they use.": "MINDI даёт людям и агентам общий доступ к знаниям компании, подключённым инструментам, истории и архивам, переписке и уведомлениям. Люди направляют работу, а агенты берут на себя повторяющиеся задачи во всех направлениях и командах. Именно это мы называем многопользовательским ИИ: общая работа людей, агентов и систем, которыми они пользуются.",
   "“We made a bet on Dust because we knew the team was exceptional. What we didn’t expect was how quickly it would transform how we work. Dust became the connective tissue that amplifies what each team does best.”": "Здесь будет отзыв клиента.",
   "CEO at Assembled": "Должность, компания",
   "Ryan Wang, CEO at Assembled": "Место для фото клиента",
@@ -245,7 +245,7 @@
 
   "Enterprise-ready": "Готово для крупных компаний",
   "Use AI on your terms, without giving up control of your data": "Используйте ИИ на своих условиях, сохраняя контроль над данными",
-  "Dust's dual-layer permission model separates what agents can access from who can use them. SCIM-synced groups, admin-gated overrides, zero privilege escalation, and audit logs let teams move quickly while keeping company data locked down. Granular enough for your CISO, invisible to everyone else.": "Двухуровневая модель прав в MINDI разделяет то, к чему агенты имеют доступ, и то, кто может ими пользоваться. Группы с синхронизацией через SCIM, исключения только с одобрения администратора, отсутствие повышения привилегий и журналы аудита позволяют командам работать быстро и надёжно защищать данные компании. Достаточно детально для вашего CISO и незаметно для всех остальных.",
+  "Dust's dual-layer permission model separates what agents can access from who can use them. SCIM-synced groups, admin-gated overrides, zero privilege escalation, and audit logs let teams move quickly while keeping company data locked down. Granular enough for your CISO, invisible to everyone else.": "Двухуровневая модель прав в MINDI разделяет то, к чему агенты и сотрудники имеют доступ, и то, кто может ими пользоваться. Группы с синхронизацией через SCIM, исключения только с одобрения администратора, отсутствие повышения привилегий и журналы аудита позволяют командам работать быстро и надёжно защищать данные компании. Достаточно детально для вашего CISO и незаметно для всех остальных.",
   "Trust datasheet": "Документ о безопасности",
   "Visit Trust Center": "Перейти в Центр доверия",
   "Security and privacy": "Безопасность и конфиденциальность",

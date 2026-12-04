@@ -12,7 +12,11 @@ const CHUNK_RAW=[
   ['href:"https://docs.dust.tt/docs/intro",isExternal:!0','href:"#"'],
   ['href:"https://docs.dust.tt/docs/use-cases",isExternal:!0','href:"#"'],
   ['href:"https://dust.tt/blog",isExternal:!0','href:"/blog"'],
-  ['href:"https://docs.dust.tt",isExternal:!0','href:"#"']
+  ['href:"https://docs.dust.tt",isExternal:!0','href:"#"'],
+  // owner 2026-12-04 («ссылка в Центр доверия идёт на Даст»): footer Trust Center -> own security page;
+  // header "Sign in" led to the Dust login -> no target yet
+  ['href:"https://trust.dust.com",isExternal:!0','href:"/home/security",isExternal:!1'],
+  ['href:(0,P.rI)("/api/workos/login?returnTo=".concat(encodeURIComponent(a)))','href:"#"']
 ];
 function fixChunk(src){for(const [a,b] of CHUNK_RAW)src=src.split(a).join(b);return src}
 
@@ -22,6 +26,10 @@ function fixHtml(h){
   h=h.replace(/<a target="_blank" (role="menuitem" class="[^"]*") href="https:\/\/docs\.dust\.tt\/docs\/(?:intro|use-cases)">/g,'<a $1 href="#">');
   h=h.replace(/<a target="_blank" (role="menuitem" class="[^"]*") href="\/KnowledgeLab\/dust-preview\/blog\/">/g,'<a $1 href="/KnowledgeLab/dust-preview/blog/">');
   h=h.replace(/<a target="_blank" href="https:\/\/docs\.dust\.tt">/g,'<a href="#">');
+  h=h.replace(/<a target="_blank" href="https:\/\/trust\.dust\.com">/g,'<a href="/KnowledgeLab/dust-preview/home/security/">');
+  h=h.replace(/( aria-label="Войти"| aria-label="Sign in")? href="https:\/\/dust\.tt\/api\/workos\/login\?returnTo=%2Fapi%2Flogin"/g,'$1 href="#"');
+  // Dust's Datadog monitoring loader (loads a third-party script; its config lists dust.tt addresses)
+  h=h.replace(/<script id="datadog-rum"[\s\S]*?<\/script>/,'');
   // MINDI presentation colours (dust-preview/mindi-palette.css, made by make-palette.js), after the site CSS
   if(!h.includes('mindi-palette.css')&&h.includes('</head>'))h=h.replace('</head>','<link rel="stylesheet" href="/KnowledgeLab/dust-preview/mindi-palette.css"/></head>');
   return h;

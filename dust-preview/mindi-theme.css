@@ -79,3 +79,86 @@ li:has(> a[href="https://lu.ma/dust"]), a[href="https://lu.ma/dust"],
 li:has(> a[href="https://dust-community.tightknit.community/join"]), a[href="https://dust-community.tightknit.community/join"],
 li:has(> a[href="https://github.com/dust-tt/dust"]), a[href="https://github.com/dust-tt/dust"],
 a[href$="dust.tt/jobs"], a[aria-label="Мы нанимаем →"] { display: none !important; }
+
+/* ---- Owner's remarks 2026-12-04 (home) ---- */
+/* First screen: the MINDI glass pyramid; its tiers are business floors where staff and AI agents walk
+   and talk (dust-preview-tools/make-hero-pyramid.js). The replica's isometric office is not shown. */
+html[data-preview-baked] .dust-floor-host {
+  height: auto !important; aspect-ratio: 4 / 3; border-radius: 24px; overflow: hidden;
+  background: url(/KnowledgeLab/dust-preview/static/landing/home/mindi-pyramid-floors.svg) center / cover no-repeat,
+              url(/KnowledgeLab/dust-preview/static/landing/home/mindi-pyramid.jpg) center / cover no-repeat;
+}
+html[data-preview-baked] .dust-floor-host > * { display: none !important; }
+
+/* Blocks removed: «Нам доверяют команды…» (client logo strip) and «Новости и объявления» */
+html[data-preview-baked] section.bg-background:has(.home-trusted-track),
+html[data-preview-baked] section.bg-background:has(> div > div > div > div > a[href="/KnowledgeLab/dust-preview/home/about/"]) { display: none !important; }
+
+/* «Единая система…»: the four cards lightly tinted with the presentation colours */
+html[data-preview-baked] .grid > div:nth-child(1) > article.group { background-color: #EEF7FE !important; }
+html[data-preview-baked] .grid > div:nth-child(2) > article.group { background-color: #FEF4EA !important; }
+html[data-preview-baked] .grid > div:nth-child(3) > article.group { background-color: #FBF5EC !important; }
+html[data-preview-baked] .grid > div:nth-child(4) > article.group { background-color: #F1F4F6 !important; }
+
+/* Testimonial quote marks (circle + quarter circle, home testimonial and «Командная работа»): MINDI blue and orange */
+html[data-preview-baked] div.items-center.gap-1[aria-hidden="true"] > span.rounded-full.bg-green-300 { background-color: #0F89F6 !important; }
+html[data-preview-baked] div.items-center.gap-1[aria-hidden="true"] > svg.text-pink-300 { color: #F58A24 !important; }
+
+/* Dark block «Лучшие команды…»: stays dark, in the presentation's dark colour INK #364854 */
+section.bg-slate-950.py-32 { background-color: #364854 !important; }
+
+/* Footer «Связь с нами»: only Dust's own accounts (X, LinkedIn, YouTube, Slack community) - column hidden */
+div:has(> a[href="https://x.com/DustHQ"]), a[href="https://x.com/DustHQ"],
+a[href="https://www.linkedin.com/company/dust-tt/"], a[href="https://www.youtube.com/@dust-tt"] { display: none !important; }
+
+/* ---- Owner's remarks 2026-12-04 (product page) ---- */
+/* «Объедините команды и системы…»: presentation-style light background (art with light rays) instead of
+   the blue pixel pattern; the heading in the presentation text colour */
+html[data-preview-baked] img[src$="/ai-system-panel-pattern.png"] { display: none !important; }
+html[data-preview-baked] :has(> img[src$="/mindi-section-bg.jpg"]) h2.text-white { color: #364854 !important; }
+
+/* «Возможности для ИИ-операторов»: light block and cards instead of dark ones */
+html[data-preview-baked] .w-screen.bg-\[\#020618\]:has(.bg-\[\#090F2A\]) { background-color: #F1F4F6 !important; }
+html[data-preview-baked] .w-screen.bg-\[\#020618\] h2.text-white { color: #364854 !important; }
+html[data-preview-baked] .bg-\[\#090F2A\] { background-color: #FFFFFF !important; border: 1px solid #D6E1E8; box-shadow: 0 8px 24px -12px rgba(54,72,84,.18); }
+html[data-preview-baked] .bg-\[\#090F2A\] h4.text-white { color: #364854 !important; }
+html[data-preview-baked] .bg-\[\#090F2A\] p.text-white\/70 { color: #687985 !important; }
+html[data-preview-baked] .bg-\[\#090F2A\] a[aria-label="Подробнее"] > span { background: #0F89F6 !important; color: #FFFFFF !important; border-color: #0F89F6 !important; }
+html[data-preview-baked] .bg-\[\#090F2A\] video { object-fit: contain !important; }
+
+/* Gallery of program videos (mindi-gallery.js) */
+html.mindi-gallery-open { overflow: hidden; }
+.mindi-gallery { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center;
+  padding: 24px; background: rgba(54, 72, 84, .55); backdrop-filter: blur(6px); }
+.mindi-gallery[hidden] { display: none; }
+.mindi-gallery__panel { position: relative; width: min(1100px, 100%); max-height: 100%; overflow: auto; background: #F5F7F8;
+  border-radius: 20px; padding: 56px 24px 20px; box-shadow: 0 30px 80px -20px rgba(54,72,84,.45); color: #364854; }
+.mindi-gallery__stage { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 12px; }
+.mindi-gallery__media { min-width: 0; }
+.mindi-gallery__video, .mindi-gallery__img { display: block; width: 100%; max-height: 60vh; aspect-ratio: 16 / 9; object-fit: contain;
+  background: #FFFFFF; border: 1px solid #D6E1E8; border-radius: 14px; }
+.mindi-gallery__video[hidden], .mindi-gallery__img[hidden] { display: none; }
+.mindi-gallery__btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%;
+  border: 1px solid #D6E1E8; background: #FFFFFF; color: #364854; cursor: pointer; }
+.mindi-gallery__btn svg { display: block; }
+.mindi-gallery__btn:hover { color: #0F89F6; border-color: #0F89F6; }
+.mindi-gallery__btn:focus-visible, .mindi-gallery__thumb:focus-visible { outline: 2px solid #0F89F6; outline-offset: 2px; }
+.mindi-gallery__close { position: absolute; top: 10px; right: 10px; }
+.mindi-gallery__caption { text-align: center; margin: 16px 56px 12px; }
+.mindi-gallery__title { margin: 0 0 4px; font-size: 22px; font-weight: 600; color: #364854; }
+.mindi-gallery__text { margin: 0; font-size: 15px; color: #687985; }
+.mindi-gallery__thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 8px; }
+.mindi-gallery__thumb { display: flex; flex-direction: column; gap: 6px; padding: 6px; border-radius: 12px; border: 1px solid #D6E1E8;
+  background: #FFFFFF; cursor: pointer; font: inherit; font-size: 13px; color: #364854; text-align: left; }
+.mindi-gallery__pic { position: relative; display: block; }
+.mindi-gallery__badge { position: absolute; left: 6px; bottom: 6px; display: grid; place-items: center; width: 26px; height: 26px;
+  border-radius: 50%; background: #0F89F6; color: #FFFFFF; }
+.mindi-gallery__badge svg { width: 18px; height: 18px; display: block; }
+.mindi-gallery__thumb img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border-radius: 8px; background: #F1F4F6; }
+.mindi-gallery__thumb[aria-selected="true"] { border-color: #0F89F6; box-shadow: 0 0 0 1px #0F89F6; }
+@media (max-width: 700px) {
+  .mindi-gallery__stage { grid-template-columns: 1fr; }
+  .mindi-gallery__prev, .mindi-gallery__next { display: none; }
+  .mindi-gallery__thumbs { grid-template-columns: repeat(2, 1fr); }
+  .mindi-gallery__caption { margin: 12px 0; }
+}

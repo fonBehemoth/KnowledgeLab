@@ -32,7 +32,14 @@ const PAGE='pages/home/product-9305c20d8df3eed0.js',PAGE_RU='pages/home/product-
     ['(0,r.jsx)(k,{}),',''],
     // models block: vendor list video -> picture of the local model
     ['videoSrc:"/KnowledgeLab/dust-preview/static/landing/home/features/best-model.mp4"','imageSrc:"/KnowledgeLab/dust-preview/static/landing/product/local-model.svg"'],
-    ['/KnowledgeLab/dust-preview/static/landing/product/product-screen-chat.png','/KnowledgeLab/dust-preview/static/landing/product/product-screen-chat-mindi.png'],
+    // owner 2026-12-04 (make-program-pictures.js): program screen and a presentation-style background in
+    // «Объедините команды и системы…», analytics screen in «Управляйте использованием ИИ…», program videos
+    // in the two capability cards («Подробнее» opens the gallery of program videos, mindi-gallery.js)
+    ['/KnowledgeLab/dust-preview/static/landing/product/product-screen-chat.png','/KnowledgeLab/dust-preview/static/landing/product/product-screen-mindi.jpg'],
+    ['/KnowledgeLab/dust-preview/static/landing/product/ai-system-panel-texture.png','/KnowledgeLab/dust-preview/static/landing/product/mindi-section-bg.jpg'],
+    ['/KnowledgeLab/dust-preview/static/landing/product/govern-ai-usage.svg','/KnowledgeLab/dust-preview/static/landing/product/govern-mindi.jpg'],
+    ['videoSrc:"/KnowledgeLab/dust-preview/static/landing/product/PODS_Website-asset%201.mp4"','imageSrc:"/KnowledgeLab/dust-preview/static/landing/product/mindi-gallery-mail.jpg"'],
+    ['videoSrc:"/KnowledgeLab/dust-preview/static/landing/product/Self-improving%20Skills.mp4"','imageSrc:"/KnowledgeLab/dust-preview/static/landing/product/mindi-gallery-agents.jpg"'],
     // "Learn more" led to Dust documentation and the Dust blog
     ['ctaHref:"https://docs.dust.tt/docs/user-documentation/pods/overview"','ctaHref:"#"'],
     ['ctaHref:"https://dust.tt/blog/introducing-self-improving-skills-reusable-ai-capabilities"','ctaHref:"#"'],
@@ -55,7 +62,12 @@ must('<span class="invisible" aria-hidden="true">'+longest(WORDS_EN)+'<!-- -->|<
 // product overview video (empty frame filled by the external player): section removed
 must(/<section class="w-full bg-background py-14 lg:py-24"><div class="mx-auto w-full max-w-\[1180px\] px-6"><div class="home-reveal home-reveal-up"><div class="relative w-full rounded-2xl pt-\[56\.25%\]"><\/div><\/div><\/div><\/section>/g,'','overview video section');
 must(/<video src="\/KnowledgeLab\/dust-preview\/static\/landing\/home\/features\/best-model\.mp4"[^>]*>[\s\S]*?<\/video>/g,'<img src="/KnowledgeLab/dust-preview/static/landing/product/local-model.svg" alt="Security" class="absolute inset-0 h-full w-full object-cover"/>','vendor video -> local model picture');
-must(/\/static\/landing\/product\/product-screen-chat\.png/g,'/static/landing/product/product-screen-chat-mindi.png','chat screenshot');
+must(/\/static\/landing\/product\/product-screen-chat\.png/g,'/static/landing/product/product-screen-mindi.jpg','chat screenshot');
+must(/\/static\/landing\/product\/ai-system-panel-texture\.png/g,'/static/landing/product/mindi-section-bg.jpg','section background');
+must(/\/static\/landing\/product\/govern-ai-usage\.svg/g,'/static/landing/product/govern-mindi.jpg','governance picture');
+// card videos of the replica -> program pictures (markup as React renders imageSrc; alt translated below)
+must(/<video src="\/KnowledgeLab\/dust-preview\/static\/landing\/product\/PODS_Website-asset%201\.mp4"[^>]*>[\s\S]*?<\/video>/g,'<img src="/KnowledgeLab/dust-preview/static/landing/product/mindi-gallery-mail.jpg" alt="Pods" class="absolute inset-0 h-full w-full object-cover"/>','card 1 picture');
+must(/<video src="\/KnowledgeLab\/dust-preview\/static\/landing\/product\/Self-improving%20Skills\.mp4"[^>]*>[\s\S]*?<\/video>/g,'<img src="/KnowledgeLab/dust-preview/static/landing/product/mindi-gallery-agents.jpg" alt="Self-improving skills" class="absolute inset-0 h-full w-full object-cover"/>','card 2 picture');
 must(/href="https:\/\/docs\.dust\.tt\/docs\/user-documentation\/pods\/overview"/g,'href="#"','pods link');
 must(/href="\/KnowledgeLab\/dust-preview\/blog\/introducing-self-improving-skills-reusable-ai-capabilities\/"/g,'href="#"','skills link');
 must(/https:\/\/dust\.tt\/static\/og_image\.png/g,OG,'og:image');
@@ -84,6 +96,8 @@ for(const [a,b] of [['1477-876c99518da833d2.js','1477-home-ru.js'],['1245-488eba
   if(!fs.existsSync(path.join(CH,b)))throw new Error('missing '+b+' (run bake-home.js first)');
   const n=h.split('/_next/static/chunks/'+a).length-1;if(n!==1)throw new Error('script tag for '+a+': '+n);h=h.split('/_next/static/chunks/'+a).join('/_next/static/chunks/'+b)}
 if(!h.includes('mindi-theme.css'))h=h.replace('</head>','<link rel="stylesheet" href="/KnowledgeLab/dust-preview/mindi-theme.css"/></head>');
+// gallery of program videos opened by «Подробнее» in the capability cards (owner 2026-12-04)
+if(!h.includes('mindi-gallery.js'))h=h.replace('</body>','<script src="/KnowledgeLab/dust-preview/mindi-gallery.js" defer=""></script></body>');
 if(!h.includes('<html>'))throw new Error('html tag');h=h.replace('<html>','<html lang="ru" data-preview-baked="ru">');
 fs.writeFileSync(path.join(root,'home/product/index.html'),fixHtml(h));
 console.log(log.join('\n'));

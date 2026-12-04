@@ -51,7 +51,13 @@ function replaceLogoComponent(file){
   fs.writeFileSync(file,src);log.push(path.basename(file)+' | LOGO component -> img x'+count);
 }
 
-const FLOW='/KnowledgeLab/dust-preview/media/mindi-flow.png';
+// «MINDI в действии»: company accounting/analytics systems around MINDI (owner 2026-12-04, make-systems.js).
+// An SVG: next/image does not send it to the image optimiser, which does not exist on static hosting.
+const FLOW='/KnowledgeLab/dust-preview/static/landing/home/mindi-systems.svg';
+// «Командная работа»: screenshots of the MINDI program (owner 2026-12-04, make-program-pictures.js)
+const COLLAB='/static/landing/home/team-mindi-program.jpg';
+// own security page instead of the Dust Trust Center (owner 2026-12-04)
+const SECURITY='/KnowledgeLab/dust-preview/home/security/';
 // tab "Engineering": picture with the @engHelp agent, Dust logo replaced by MINDI (2026-12-03)
 const ENG='/KnowledgeLab/dust-preview/media/engineering-mindi.jpg';
 const PH='/KnowledgeLab/dust-preview/static/landing/people/client-placeholder.svg';
@@ -75,7 +81,13 @@ bakeChunk(C942,R942,[
   // neutral photo placeholder instead of real people, press fallback list without real outlets
   ['/KnowledgeLab/dust-preview/static/landing/home/coordinated-flow.png',FLOW],
   ['/KnowledgeLab/dust-preview/static/landing/functions/engineering.jpg',ENG],
-  ['/static/landing/home/team-sport-collab.svg','/static/landing/home/team-mindi-collab.svg'],
+  ['/static/landing/home/team-sport-collab.svg',COLLAB],
+  // security block (owner 2026-12-04): own security page instead of the Dust Trust Center;
+  // data storage on the customer's own servers added to card 01
+  ['href:"https://dust.tt/security"','href:"'+SECURITY+'"'],
+  ['"Хранение данных в США или ЕС",','"Хранение данных в США или ЕС","Хранение данных на ваших серверах",'],
+  // site address used by next/head for og:url after hydration
+  ['"https://dust.tt".concat(','"https://fonbehemoth.github.io/KnowledgeLab/dust-preview".concat('],
   ...PEOPLE.map(p=>['/KnowledgeLab/dust-preview/static/landing/people/'+p,PH]),
   // client logo strip: neutral placeholders instead of real company logos (owner 2026-12-03)
   ['function p(){let{query:e}=(0,u.useRouter)(),{geoData:t}=(0,i.Z)(),o="string"==typeof e.geo?e.geo.toUpperCase():void 0,a=null!=o?o:null==t?void 0:t.countryCode,n=(0,r.$O)(a);return(0,l.S)(n,(0,r.NP)((0,r.rJ)(n)))}','function p(){return '+JSON.stringify(LOGOS)+'}'],
@@ -100,7 +112,15 @@ must(/<a href="[^"]*\/chrome-extension\/">(?:<span[^>]*>)+Chrome Extension(?:<\/
 must(/(<img alt="Engineering team workflow[^"]*"[^>]*?) sizes="[^"]*" srcset="[^"]*" src="[^"]*"/g,'$1 src="'+ENG+'"','engineering tab picture');
 must(/(<img alt="Dust coordinating a Zendesk ticket[^>]*?) srcset="[^"]*" src="[^"]*"/g,'$1 src="'+FLOW+'"','flow diagram');
 // collaboration picture without Dust
-must(/\/static\/landing\/home\/team-sport-collab\.svg/g,'/static/landing/home/team-mindi-collab.svg','collab picture');
+must(/\/static\/landing\/home\/team-sport-collab\.svg/g,COLLAB,'collab picture');
+// security block (owner 2026-12-04): own security page; data storage on the customer's own servers
+must(/href="https:\/\/dust\.tt\/security"/g,'href="'+SECURITY+'"','security page link');
+must(/(<li [^>]*><span aria-hidden="true" [^>]*><\/span><span [^>]*>)Data residency in the US or EU(<\/span><\/li>)/g,(m,a,b)=>m+a+'Хранение данных на ваших серверах'+b,'own servers item');
+// page description for search engines and link previews = the first-screen text (owner 2026-12-03:
+// local model instead of "different models"); React sets the same text after hydration
+{const d=plain.get('Dust connects your company knowledge, tools, and teams so you can create, share, and run agents across real workflows. Use different models for different tasks, with people in control.');
+ if(!d)throw new Error('no hero description');
+ must(/(<meta (?:name="description"|property="og:description") content=")[^"]*"/g,(m,a)=>a+d.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'"','page description');}
 // photos of real people -> neutral placeholder (SVG: next/image renders it without srcset)
 must(/<img (?=[^>]*(?:quote-testimonial|shashank-khanna|ryan-wang|matthieu-birach))[^>]*>/g,t=>t.replace(/ srcset="[^"]*"/,'').replace(/ sizes="[^"]*"/,'').replace(/ src="[^"]*"/,' src="'+PH+'"'),'people photos');
 h=h.replace(/<link [^>]*(?:quote-testimonial|shashank-khanna|ryan-wang|matthieu-birach)[^>]*>/g,'');
