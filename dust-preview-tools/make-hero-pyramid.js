@@ -1,82 +1,95 @@
-// Home first screen picture (owner, 2026-12-04): the MINDI glass pyramid (mindi-preview/assets/art-01.png)
-// with its tiers drawn as business floors on which staff and AI agents walk and talk to each other.
+// Home first screen picture (owner, 2026-12-04): the stepped MINDI pyramid of the presentation
+// (mindi-preview/assets/art-05.png, owner's choice: «пирамида ступенчатая из презентации») with its tiers drawn
+// as business floors on which staff and AI agents walk and talk. No floor labels (owner: «подписывать не нужно»);
+// short lines in the speech bubbles (owner: «реплики добавить … напиши сам»).
 // Writes two layers of the same size (1000x750), used together as the background of .dust-floor-host
-// (see mindi-theme.css): static/landing/home/mindi-pyramid.jpg (cropped photo) and
-// static/landing/home/mindi-pyramid-floors.svg (floors, people, agents; SMIL animation, no text).
+// (see mindi-theme.css): static/landing/home/mindi-pyramid.jpg (cropped picture) and
+// static/landing/home/mindi-pyramid-floors.svg (floors, people, agents, bubbles; SMIL animation).
 // Usage (from output/github-web-demo): node dust-preview-tools/make-hero-pyramid.js   (needs magick)
 const fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');
 const root=path.resolve(__dirname,'..');
 const OUT=path.join(root,'dust-preview/static/landing/home');
-execFileSync('magick',[path.join(root,'mindi-preview/assets/art-01.png'),'-crop','800x600+437+245','+repage','-resize','1000x750','-quality','88',path.join(OUT,'mindi-pyramid.jpg')]);
+execFileSync('magick',[path.join(root,'mindi-preview/assets/art-05.png'),'-crop','860x645+410+165','+repage','-resize','1000x750','-quality','88',path.join(OUT,'mindi-pyramid.jpg')]);
 
 const BLUE='#0F89F6',ORANGE='#F58A24',INK='#364854',CYAN='#4AC7DB',LINE='#B9DBEA';
-// pyramid corners in the cropped photo: apex, left, front, right base corners; back corner derived
-// (measured on a 1000x750 crop at +340+150; the picture now uses a closer 800x600 crop at +437+245, scaled to 1000x750)
-const Z=p=>[(p[0]-97)*1.25,(p[1]-95)*1.25];
-const A=Z([497,140]),L=Z([240,550]),F=Z([497,652]),R=Z([757,548]),B=[L[0]+R[0]-F[0],L[1]+R[1]-F[1]];
-const lerp=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];
 const r1=v=>Math.round(v*10)/10;
-// floors: horizontal sections of the pyramid at a share t of its height
-const LEVELS=[0.38,0.6,0.8,0.985];
-const floor=t=>({L:lerp(A,L,t),F:lerp(A,F,t),R:lerp(A,R,t),B:lerp(A,B,t)});
+const lerp=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];
+// tier corners measured on the 1000x750 crop: left, front and right corners of the top and the base of each tier
+const MID={top:{L:[360,250],F:[500,262],R:[640,250]},base:{L:[200,435],F:[500,468],R:[800,435]}};
+const LOW={top:{L:[145,470],F:[500,498],R:[855,466]},base:{L:[55,640],F:[500,715],R:[945,640]}};
+const plane=(L,F,R)=>({L,F,R,B:[L[0]+R[0]-F[0],L[1]+R[1]-F[1]]});
+const cut=(tier,t)=>plane(lerp(tier.top.L,tier.base.L,t),lerp(tier.top.F,tier.base.F,t),lerp(tier.top.R,tier.base.R,t));
+// floors from the top: top of the middle tier, middle of the middle tier, top of the lower tier, ground
+const FLOORS=[cut(MID,0),cut(MID,0.55),cut(LOW,0),cut(LOW,1)];
+const SIZES=[22,25,28,31];
 // point on a floor: u along the left-front edge, v along the left-back edge (0..1)
 const at=(f,u,v)=>[r1(f.L[0]+(f.F[0]-f.L[0])*u+(f.B[0]-f.L[0])*v),r1(f.L[1]+(f.F[1]-f.L[1])*u+(f.B[1]-f.L[1])*v)];
-const pts=a=>a.map(p=>p.join(',')).join(' ');
+const pts=a=>a.map(p=>p.map(r1).join(',')).join(' ');
 const out=[];
 out.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 750" width="1000" height="750">');
 out.push('<defs>'+
   '<symbol id="p" viewBox="0 0 20 20"><circle cx="10" cy="6" r="3.2"/><path d="M3 18v-2a7 7 0 0 1 14 0v2z"/></symbol>'+
   '<symbol id="r" viewBox="0 0 20 20"><rect x="2" y="6" width="16" height="12" rx="4"/><path d="M10 6V2" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="2" r="1.4"/><circle fill="#fff" cx="7" cy="11.5" r="1.6"/><circle fill="#fff" cx="13" cy="11.5" r="1.6"/></symbol>'+
-  // speech bubble with three dots (drawn shapes, no text)
-  '<symbol id="b" viewBox="0 0 34 26" overflow="visible"><path d="M4 0h26a4 4 0 0 1 4 4v11a4 4 0 0 1-4 4H14l-6 6v-6H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z" fill="#fff" stroke="'+LINE+'" stroke-width="1.2"/><circle cx="10" cy="9.5" r="2.2"/><circle cx="17" cy="9.5" r="2.2"/><circle cx="24" cy="9.5" r="2.2"/></symbol>'+
   '</defs>');
-// floor planes
-LEVELS.forEach((t,i)=>{const f=floor(t);
-  // slab edge (floor thickness) and floor surface
-  const dn=p=>[p[0],r1(p[1]+7)];
-  out.push(`<polygon points="${pts([f.L,f.F,f.R,dn(f.R),dn(f.F),dn(f.L)])}" fill="${BLUE}" fill-opacity=".22"/>`);
-  out.push(`<polygon points="${pts([f.L,f.F,f.R,f.B])}" fill="#DFF1FB" fill-opacity="${i===LEVELS.length-1?0.45:0.55}" stroke="${BLUE}" stroke-opacity=".6" stroke-width="1.6"/>`);
+// floor planes: glass slab with a thin edge
+FLOORS.forEach((f,i)=>{
+  const dn=p=>[p[0],p[1]+6];
+  out.push(`<polygon points="${pts([f.L,f.F,f.R,dn(f.R),dn(f.F),dn(f.L)])}" fill="${BLUE}" fill-opacity=".2"/>`);
+  out.push(`<polygon points="${pts([f.L,f.F,f.R,f.B])}" fill="#DFF1FB" fill-opacity="${i===3?0.4:0.55}" stroke="${BLUE}" stroke-opacity=".6" stroke-width="1.5"/>`);
   out.push(`<polyline points="${pts([f.L,f.F,f.R])}" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="1.2"/>`);
 });
 // links between floors with moving dots (work handed between floors)
-const links=[[0,1,[0.5,0.45],[0.35,0.35]],[1,2,[0.6,0.3],[0.55,0.45]],[2,3,[0.3,0.4],[0.35,0.3]],[0,1,[0.3,0.25],[0.7,0.2]],[1,2,[0.25,0.5],[0.2,0.35]],[2,3,[0.75,0.25],[0.7,0.35]]];
-links.forEach(([a,b,ua,ub],i)=>{const p=at(floor(LEVELS[a]),...ua),q=at(floor(LEVELS[b]),...ub);const d=`M${p} L${q}`;
+const links=[[0,1,[0.5,0.5],[0.4,0.3]],[1,2,[0.7,0.3],[0.55,0.5]],[2,3,[0.25,0.4],[0.3,0.3]],[1,2,[0.2,0.5],[0.3,0.25]],[2,3,[0.8,0.2],[0.7,0.45]],[0,1,[0.6,0.2],[0.75,0.5]]];
+links.forEach(([a,b,ua,ub],i)=>{const p=at(FLOORS[a],...ua),q=at(FLOORS[b],...ub);const d=`M${p} L${q}`;
   out.push(`<path d="${d}" stroke="${BLUE}" stroke-opacity=".45" stroke-width="1.1" stroke-dasharray="3 4"/>`);
   out.push(`<circle r="2.6" fill="${ORANGE}"><animateMotion dur="${2.4+i*0.37}s" begin="${-i*0.6}s" repeatCount="indefinite" path="${d}${i%2?'':' L'+p}"/></circle>`);
 });
 // a node: person or agent in a white circle
-const node=(kind,ring,size)=>{const s=size,h=s/2;return `<circle r="${h+3}" fill="#fff" stroke="${ring}" stroke-width="1.8"/><use href="#${kind}" x="${-h*0.72}" y="${-h*0.72}" width="${s*0.72}" height="${s*0.72}" fill="${kind==='r'?BLUE:INK}" color="${BLUE}"/>`};
+const node=(kind,ring,s)=>{const h=s/2;return `<circle r="${h+3}" fill="#fff" stroke="${ring}" stroke-width="1.8"/><use href="#${kind}" x="${-h*0.72}" y="${-h*0.72}" width="${s*0.72}" height="${s*0.72}" fill="${kind==='r'?BLUE:INK}" color="${BLUE}"/>`};
 // walkers: closed paths on a floor (u,v points)
 const walkers=[
-  // floor 0 (top): leader walks between two points
-  [0,'p',ORANGE,[[0.25,0.25],[0.75,0.3],[0.6,0.7]],14],
-  // floor 1
-  [1,'r',BLUE,[[0.2,0.2],[0.8,0.2],[0.8,0.6],[0.3,0.6]],16],
-  [1,'p',CYAN,[[0.85,0.75],[0.4,0.85],[0.15,0.5]],22],
-  // floor 2
-  [2,'p',CYAN,[[0.15,0.15],[0.85,0.15],[0.85,0.45]],18],
-  [2,'r',BLUE,[[0.9,0.85],[0.5,0.9],[0.2,0.6],[0.6,0.55]],20],
-  [2,'r',BLUE,[[0.4,0.3],[0.2,0.85],[0.7,0.7]],25],
-  // floor 3 (base)
-  [3,'p',CYAN,[[0.1,0.12],[0.6,0.08],[0.9,0.2],[0.5,0.35]],24],
-  [3,'r',BLUE,[[0.92,0.55],[0.6,0.9],[0.3,0.75]],21],
-  [3,'p',CYAN,[[0.3,0.3],[0.15,0.6],[0.5,0.55]],19],
-  [3,'r',BLUE,[[0.7,0.35],[0.85,0.8],[0.55,0.7]],23]
+  [0,'p',ORANGE,[[0.2,0.3],[0.8,0.5],[0.5,0.8]],14],
+  [1,'r',BLUE,[[0.15,0.2],[0.9,0.15],[0.85,0.7],[0.3,0.6]],16],
+  [2,'p',CYAN,[[0.1,0.1],[0.6,0.05],[0.9,0.3],[0.45,0.35]],18],
+  [2,'r',BLUE,[[0.9,0.85],[0.55,0.9],[0.3,0.7]],20],
+  [3,'p',CYAN,[[0.08,0.1],[0.5,0.05],[0.95,0.15],[0.55,0.3]],24],
+  [3,'r',BLUE,[[0.92,0.6],[0.6,0.95],[0.3,0.8]],21],
+  [3,'r',BLUE,[[0.35,0.35],[0.15,0.65],[0.5,0.6]],19]
 ];
-const sizes=[19,21,23,25];
-walkers.forEach(([lv,kind,ring,uv,dur],i)=>{const f=floor(LEVELS[lv]);const P=uv.map(([u,v])=>at(f,u,v));
-  const d='M'+P.map(p=>p.join(',')).join(' L')+' Z';
-  out.push(`<g>${node(kind,ring,sizes[lv])}<animateMotion dur="${dur}s" begin="${-i*1.7}s" repeatCount="indefinite" path="${d}"/></g>`);
+walkers.forEach(([lv,kind,ring,uv,dur],i)=>{const P=uv.map(([u,v])=>at(FLOORS[lv],u,v));
+  out.push(`<g>${node(kind,ring,SIZES[lv])}<animateMotion dur="${dur}s" begin="${-i*1.7}s" repeatCount="indefinite" path="M${P.join(' L')} Z"/></g>`);
 });
-// pairs that stand and talk: bubbles appear in turn above each of them
-const pairs=[[1,[0.45,0.4],[0.62,0.45],'p','r'],[2,[0.45,0.2],[0.62,0.25],'r','p'],[3,[0.62,0.45],[0.8,0.5],'p','r'],[3,[0.2,0.85],[0.35,0.95],'r','p']];
-pairs.forEach(([lv,ua,ub,k1,k2],i)=>{const f=floor(LEVELS[lv]),s=sizes[lv];
-  [[ua,k1,0],[ub,k2,1]].forEach(([uv,k,j])=>{const p=at(f,...uv);
+// pairs that stand and talk: a person (p) and an agent (r) say one line each, in turn.
+// Pairs follow each other every STEP seconds; neighbours in this list stand on different floors.
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const pairs=[
+  [0,[0.12,0.15],[0.85,0.85],'p','r','Что важно сегодня?','Сводка уже у вас'],
+  [3,[0.55,0.5],[0.7,0.55],'r','p','Расходы выше плана','Покажи источники'],
+  [1,[0.3,0.45],[0.6,0.5],'p','r','Подготовь отчёт за неделю','Готово, отчёт в проекте'],
+  [2,[0.25,0.55],[0.4,0.6],'r','p','Черновик ответа готов','Проверю и отправлю'],
+  [3,[0.2,0.85],[0.35,0.95],'p','r','Что с задачей по поставке?','В работе, срок — пятница'],
+  [2,[0.6,0.45],[0.75,0.5],'p','r','Проверь договор, пожалуйста','Нашёл два спорных пункта']
+];
+// the cycle ends after the last line of the last pair
+const STEP=4,SAY=3.1,CYCLE=Math.ceil((pairs.length-1)*STEP+2*SAY+0.6),FS=18;
+const bubbles=[];
+const kt=v=>Math.round(v/CYCLE*1e4)/1e4;
+pairs.forEach(([lv,ua,ub,k1,k2,t1,t2],i)=>{const f=FLOORS[lv],s=SIZES[lv];
+  [[ua,k1,t1,0],[ub,k2,t2,1]].forEach(([uv,k,text,j])=>{const p=at(f,...uv);
     out.push(`<g transform="translate(${p})">${node(k,k==='r'?BLUE:CYAN,s)}</g>`);
-    const begin=-(i*1.3)-(j*2.5);
-    out.push(`<g transform="translate(${r1(p[0]+(j?2:-40))} ${r1(p[1]-s-32)})" opacity="0"><use href="#b" width="40" height="30" fill="${k==='r'?BLUE:ORANGE}"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.08;.4;.48;1" dur="5s" begin="${begin}s" repeatCount="indefinite"/></g>`);
+    // bubble: to the left of the first speaker, to the right of the second, tail pointing at the speaker
+    const w=Math.round(text.length*FS*0.55+28),h=36;
+    let x=j?p[0]-14:p[0]-w+14;x=Math.max(6,Math.min(994-w,x));
+    const y=r1(p[1]-s/2-h-14),tx=Math.max(x+10,Math.min(x+w-22,p[0]-6));
+    const a=i*STEP+j*(SAY+0.2),b=a+SAY;
+    const col=k==='r'?BLUE:ORANGE;
+    bubbles.push(`<g opacity="0"><path d="M${x+8},${y}h${w-16}a8 8 0 0 1 8 8v${h-16}a8 8 0 0 1-8 8H${tx+14}l-6 9-4-9H${x+8}a8 8 0 0 1-8-8v-${h-16}a8 8 0 0 1 8-8z" fill="#fff" stroke="${col}" stroke-opacity=".7" stroke-width="1.4"/>`+
+      `<text x="${r1(x+w/2)}" y="${r1(y+h/2+6)}" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="${FS}" fill="${INK}">${esc(text)}</text>`+
+      `<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;${kt(a)};${kt(a+0.3)};${kt(b-0.3)};${kt(b)};1" dur="${CYCLE}s" repeatCount="indefinite"/></g>`);
   });
 });
+// bubbles last, so no person or agent covers them
+out.push(...bubbles);
 out.push('</svg>');
 fs.writeFileSync(path.join(OUT,'mindi-pyramid-floors.svg'),out.join('\n')+'\n');
 console.log('written',path.join(OUT,'mindi-pyramid-floors.svg'));

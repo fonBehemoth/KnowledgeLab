@@ -30,8 +30,8 @@ mg(['-size','1052x1052','gradient:#DFF1FB-#F5F7F8',...shadowed(T('analytics-r.pn
 
 // 4) Product «Возможности для ИИ-операторов»: card pictures and gallery pictures (mindi-gallery.js).
 // The gallery videos are the MINDI tours already published in mindi-preview/assets (not copied: 45 MB).
-// mindi-preview/assets/feature-0..3.mp4 are NOT used: they are byte-identical copies of the replica's
-// original feature videos (dust-preview/static/landing/home/features), not videos of MINDI.
+// The former mindi-preview/assets/feature-0..3.mp4 were byte-identical copies of the replica's original
+// feature videos, not videos of MINDI; removed with them on 2026-12-04 (owner: «да, убрать»).
 const G=[['gallery-workspace.jpg',T('chat-area.png')],['gallery-agents.jpg',R('../pdf/mindi-presentation-assets/interface-specialists.png')],
   ['gallery-structure.jpg',R('mindi/assets/hierarchy.png')],['gallery-mail.jpg',R('mindi/assets/mail.png')],['gallery-analytics.jpg',R('mindi/assets/analytics-light.png')]];
 for(const [n,src] of G)mg([src,'-resize','1600x900>','-quality','86',path.join(OUT_PROD,'mindi-'+n)]);

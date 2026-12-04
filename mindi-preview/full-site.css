@@ -151,11 +151,11 @@ main .film video{display:block;width:100%;height:auto}
 @media(max-width:800px){.company-hero:has(.leader-pyramid),.collaboration{grid-template-columns:1fr}.system-cloud{grid-area:auto}.collaboration{gap:24px}.team-rail{gap:4px}}
 @media(prefers-reduced-motion:reduce){.running-tip{display:none}}
 .page-home .company-hero:has(.leader-pyramid)::after{display:none}
-.cap-preview video{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.cap-preview video,.cap-preview img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 @media(hover:hover) and (min-width:721px){
 .cap-item[open]{z-index:2}.cap-item .cap-preview{inset:auto;left:var(--cursor-x,50%);top:var(--cursor-y,50%);transform:translate(-50%,-50%);width:clamp(160px,18vw,260px);aspect-ratio:1;padding:0}
 }
-@media(max-width:720px){.cap-preview video{max-height:260px;object-fit:contain}}
+@media(max-width:720px){.cap-preview video,.cap-preview img{max-height:260px;object-fit:contain}}
 .closing-panel>p{max-width:66ch;margin:24px auto;line-height:1.6}.closing-panel>p:first-child{width:max-content;max-width:100%;border:1px solid #8da5c84d;border-radius:99px;padding:6px 14px}
 .company-hero:has(.leader-pyramid){color:var(--text)}
 .moving-logos{display:flex;overflow:hidden}.moving-logos .logo-strip{flex:none;animation:mindi-logos 55s linear infinite}.moving-logos:is(:hover,:focus-within) .logo-strip{animation-play-state:paused}
