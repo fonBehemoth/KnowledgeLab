@@ -74,3 +74,9 @@ edit('home/product/index.html',h=>h.replace(/(>)RevOps(<)/g,'$1руководи�
 // 9) owner 2026-12-05: scenario photos had faces cut off (Dust aligned the photo to the bottom) -> align near the top.
 edit('_next/static/chunks/942-home-ru.js',s=>s.replace(/className:"object-cover object-bottom",sizes:"\(min-width: 1024px\) 429px, 100vw"/g,'className:"object-cover",style:{objectPosition:"50% 15%"},sizes:"(min-width: 1024px) 429px, 100vw"'));
 edit('home/index.html',h=>h.replace(/(<img[^>]*?)class="object-cover object-bottom"([^>]*?style="[^"]*?)"/g,'$1class="object-cover"$2;object-position:50% 15%"'));
+// 10) owner 2026-12-05: «Разработка» tab picture was broken (next/image sends .jpg to the missing /_next/image)
+// -> SVG wrapper; cookie banner no longer names the analytics vendor.
+{const j=F('media/engineering-mindi.jpg'),sv=F('media/engineering-mindi.svg');if(fs.existsSync(j)&&!fs.existsSync(sv))
+  fs.writeFileSync(sv,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1120" width="1120" height="1120"><image href="data:image/jpeg;base64,${fs.readFileSync(j).toString('base64')}" width="1120" height="1120"/></svg>`);}
+for(const f of ['_next/static/chunks/942-home-ru.js','home/index.html'])edit(f,s=>s.replace(/media\/engineering-mindi\.jpg/g,'media/engineering-mindi.svg'));
+edit('_next/static/chunks/1477-home-ru.js',s=>s.replace(/запись сеансов PostHog/g,'запись сеансов').replace(/ до отправки в PostHog/g,' до отправки'));
