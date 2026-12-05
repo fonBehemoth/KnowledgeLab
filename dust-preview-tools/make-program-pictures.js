@@ -44,7 +44,6 @@ mg([R('mindi/assets/hierarchy.png'),'-crop','1010x720+270+0','+repage',T('hier-a
 rounded(T('hier-area.png'),900,642,26,T('hier-r.png'));
 rounded(R('../mindi-review/financial-chain-running.png'),330,574,24,T('chain-r.png'));
 mg(['-size','1052x1052','gradient:#DFF1FB-#F5F7F8',...shadowed(T('hier-r.png'),110,60),...shadowed(T('chain-r.png'),40,420),'-quality','86',path.join(OUT_PROD,'mindi-departments.jpg')]);
-fs.rmSync(tmp,{recursive:true,force:true});
 console.log('done');
 
 // 6) Home «Решения по отделам» tabs (2026-12-05, owner: «нету фото, нужно поставить наши из программы»):
@@ -62,3 +61,4 @@ const OUT_FN=R('dust-preview/static/landing/functions');fs.mkdirSync(OUT_FN,{rec
 // next/image sends .jpg through /_next/image (missing on static hosting), so the tabs use SVG wrappers.
 ['customersupport','sales','marketing','data'].forEach(n=>{const b=fs.readFileSync(path.join(OUT_FN,n+'.jpg')).toString('base64');
   fs.writeFileSync(path.join(OUT_FN,n+'.svg'),`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1120" width="1120" height="1120"><image href="data:image/jpeg;base64,${b}" width="1120" height="1120"/></svg>`);});
+fs.rmSync(tmp,{recursive:true,force:true});

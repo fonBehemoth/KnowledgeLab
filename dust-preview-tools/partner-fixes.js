@@ -71,3 +71,6 @@ console.log('files changed:',changed);
 const WORDS='["руководителя","финансов","продаж","закупок","склада","логистики","бухгалтерии","персонала","поддержки","маркетинга"]';
 edit('_next/static/chunks/pages/home/product-ru.js',s=>s.replace(/let g=\[[^\]]*\],v=g\.reduce/,'let g='+WORDS+',v=g.reduce'));
 edit('home/product/index.html',h=>h.replace(/(>)RevOps(<)/g,'$1руководителя$2'));
+// 9) owner 2026-12-05: scenario photos had faces cut off (Dust aligned the photo to the bottom) -> align near the top.
+edit('_next/static/chunks/942-home-ru.js',s=>s.replace(/className:"object-cover object-bottom",sizes:"\(min-width: 1024px\) 429px, 100vw"/g,'className:"object-cover",style:{objectPosition:"50% 15%"},sizes:"(min-width: 1024px) 429px, 100vw"'));
+edit('home/index.html',h=>h.replace(/(<img[^>]*?)class="object-cover object-bottom"([^>]*?style="[^"]*?)"/g,'$1class="object-cover"$2;object-position:50% 15%"'));
