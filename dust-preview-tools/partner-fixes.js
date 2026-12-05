@@ -66,3 +66,8 @@ edit('home/index.html',h=>{let k=0;h=h.replace(/Здесь будет отзыв
 // as SVG wrappers made by make-program-pictures.js step 6.
 edit('_next/static/chunks/942-home-ru.js',s=>s.replace(/(static\/landing\/functions\/(?:customersupport|sales|marketing|data))\.jpg/g,'$1.svg'));
 console.log('files changed:',changed);
+// 8) owner 2026-12-05 (partner's «больше всплывающих тезисов»): more rotating words in the Продукт hero,
+// company departments instead of Dust's RevOps/GTM.
+const WORDS='["руководителя","финансов","продаж","закупок","склада","логистики","бухгалтерии","персонала","поддержки","маркетинга"]';
+edit('_next/static/chunks/pages/home/product-ru.js',s=>s.replace(/let g=\[[^\]]*\],v=g\.reduce/,'let g='+WORDS+',v=g.reduce'));
+edit('home/product/index.html',h=>h.replace(/(>)RevOps(<)/g,'$1руководителя$2'));
