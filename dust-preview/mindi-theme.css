@@ -169,3 +169,11 @@ html[data-preview-baked] .grid:has(> div > article.group) { gap: 16px !important
 @media (min-width: 768px) { html[data-preview-baked] .grid:has(> div > article.group) { gap: 20px !important; grid-auto-rows: 1fr; } }
 html[data-preview-baked] .grid > div:has(> article.group) { display: flex; }
 html[data-preview-baked] .grid > div > article.group { flex: 1 1 auto; border-radius: 24px; }
+
+/* inner pages (2026-12-05, partner's notes): light plates like on the home page, collapsible mobile-menu groups */
+.mindi-plate{background:var(--color-blue-50)}
+.grid>div:nth-child(3n+2)>.mindi-plate{background:var(--color-orange-50,#fdf3e8)}
+.grid>div:nth-child(3n+3)>.mindi-plate{background:var(--color-gray-100)}
+details>summary::-webkit-details-marker{display:none}
+details[open]>summary>svg{transform:rotate(90deg)}
+details>summary>svg{transition:transform .15s}
