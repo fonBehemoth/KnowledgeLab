@@ -62,4 +62,7 @@ edit('home/index.html',h=>{let k=0;h=h.replace(/Здесь будет отзыв
   k=0;h=h.replace(/Имя Фамилия/g,()=>SCEN[Math.min(k++,2)%3][1]);k=0;h=h.replace(/Должность, компания/g,()=>SCEN[Math.min(k++,2)%3][2]);
   h=h.replace(/(<img alt=")Место для фото клиента("[^>]*src="\/KnowledgeLab\/dust-preview\/static\/landing\/people\/)client-placeholder\.svg"/,'$1'+SCEN[0][1]+'$2scenario-1.svg"');
   return h});
+// 7) owner 2026-12-05: department tabs had no pictures (Dust's .jpg were never copied); program screenshots
+// as SVG wrappers made by make-program-pictures.js step 6.
+edit('_next/static/chunks/942-home-ru.js',s=>s.replace(/(static\/landing\/functions\/(?:customersupport|sales|marketing|data))\.jpg/g,'$1.svg'));
 console.log('files changed:',changed);

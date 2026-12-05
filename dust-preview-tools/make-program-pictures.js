@@ -46,3 +46,19 @@ rounded(R('../mindi-review/financial-chain-running.png'),330,574,24,T('chain-r.p
 mg(['-size','1052x1052','gradient:#DFF1FB-#F5F7F8',...shadowed(T('hier-r.png'),110,60),...shadowed(T('chain-r.png'),40,420),'-quality','86',path.join(OUT_PROD,'mindi-departments.jpg')]);
 fs.rmSync(tmp,{recursive:true,force:true});
 console.log('done');
+
+// 6) Home «Решения по отделам» tabs (2026-12-05, owner: «нету фото, нужно поставить наши из программы»):
+// support = mail, sales = enterprise figures (light theme, mindi/assets/sales-light.png from the web demo release), marketing = workspace chat (costs down), data = analytics. Square like engineering-mindi.jpg.
+const OUT_FN=R('dust-preview/static/landing/functions');fs.mkdirSync(OUT_FN,{recursive:true});
+[['customersupport.jpg',R('mindi/assets/mail.png'),'960x700+16+16','#E3F0FB-#F5F7F8'],
+ ['sales.jpg',R('mindi/assets/sales-light.png'),'960x530+300+85','#E2F4EA-#F5F7F8'],
+ ['marketing.jpg',R('mindi/assets/chat-positive.png'),'1300x941+372+0','#FBEBDD-#F5F7F8'],
+ ['data.jpg',R('mindi/assets/analytics-light.png'),'1010x720+270+0','#E8E6F8-#F5F7F8']].forEach(([out,src,crop,grad],i)=>{
+  mg([src,'-crop',crop,'+repage',T('fn'+i+'.png')]);
+  const [w,h]=crop.split('+')[0].split('x').map(Number);const W=1000,H=Math.round(h*W/w);
+  rounded(T('fn'+i+'.png'),W,H,26,T('fnr'+i+'.png'));
+  mg(['-size','1120x1120','gradient:'+grad,...shadowed(T('fnr'+i+'.png'),60,Math.round((1120-H)/2)-10),'-quality','86',path.join(OUT_FN,out)]);
+});
+// next/image sends .jpg through /_next/image (missing on static hosting), so the tabs use SVG wrappers.
+['customersupport','sales','marketing','data'].forEach(n=>{const b=fs.readFileSync(path.join(OUT_FN,n+'.jpg')).toString('base64');
+  fs.writeFileSync(path.join(OUT_FN,n+'.svg'),`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1120" width="1120" height="1120"><image href="data:image/jpeg;base64,${b}" width="1120" height="1120"/></svg>`);});
