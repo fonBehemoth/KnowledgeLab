@@ -12,7 +12,9 @@ const shadowed=(src,x,y)=>['(',src,'(','+clone','-background','#364854','-shadow
 const OUT_HOME=R('dust-preview/static/landing/home'),OUT_PROD=R('dust-preview/static/landing/product');
 
 // 1) Home «Командная работа» (plain <img>, 4:5, object-cover): workspace chat with an agent chain in front
-mg([R('mindi/assets/chat.png'),'-crop','1300x941+372+0','+repage',T('chat-area.png')]);
+// 2026-12-05 (partner Вацлав via owner): the workspace answer shows good news (costs went down), not a cost
+// increase. mindi/assets/chat-positive.png is chat.png with the answer, totals and table rows redrawn.
+mg([R('mindi/assets/chat-positive.png'),'-crop','1300x941+372+0','+repage',T('chat-area.png')]);
 rounded(T('chat-area.png'),1300,941,28,T('chat-r.png'));
 rounded(R('../mindi-review/financial-chain-running.png'),447,778,24,T('agent-r.png'));
 mg(['-size','1120x1400','gradient:#DFF1FB-#F5F7F8',...shadowed(T('chat-r.png'),130,110),...shadowed(T('agent-r.png'),40,560),'-quality','86',path.join(OUT_HOME,'team-mindi-program.jpg')]);
@@ -35,5 +37,12 @@ mg(['-size','1052x1052','gradient:#DFF1FB-#F5F7F8',...shadowed(T('analytics-r.pn
 const G=[['gallery-workspace.jpg',T('chat-area.png')],['gallery-agents.jpg',R('../pdf/mindi-presentation-assets/interface-specialists.png')],
   ['gallery-structure.jpg',R('mindi/assets/hierarchy.png')],['gallery-mail.jpg',R('mindi/assets/mail.png')],['gallery-analytics.jpg',R('mindi/assets/analytics-light.png')]];
 for(const [n,src] of G)mg([src,'-resize','1600x900>','-quality','86',path.join(OUT_PROD,'mindi-'+n)]);
+
+// 5) Product «Многопользовательский ИИ для реальной работы между отделами» (2026-12-05, partner Вацлав via owner:
+// the replica's English picture replaced with ours): company structure screen and an agent chain in front.
+mg([R('mindi/assets/hierarchy.png'),'-crop','1010x720+270+0','+repage',T('hier-area.png')]);
+rounded(T('hier-area.png'),900,642,26,T('hier-r.png'));
+rounded(R('../mindi-review/financial-chain-running.png'),330,574,24,T('chain-r.png'));
+mg(['-size','1052x1052','gradient:#DFF1FB-#F5F7F8',...shadowed(T('hier-r.png'),110,60),...shadowed(T('chain-r.png'),40,420),'-quality','86',path.join(OUT_PROD,'mindi-departments.jpg')]);
 fs.rmSync(tmp,{recursive:true,force:true});
 console.log('done');

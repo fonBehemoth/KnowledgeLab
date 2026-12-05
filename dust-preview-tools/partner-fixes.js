@@ -1,0 +1,50 @@
+// Partner's remarks of 2026-12-05 (Вацлав, passed on by the owner), applied to the baked pages.
+// Idempotent; run after bake-home.js / bake-product.js: node dust-preview-tools/partner-fixes.js
+// 1) No «Запросить демо» / «Попробовать бесплатно» / «Связаться с отделом продаж» / «Попробовать MINDI» buttons
+//    in the page body where they repeat the header (home first screen, product first screen).
+// 2) Home card 01 and «MINDI в действии»: types of systems, no product names (1С, SAP, Битрикс24 …).
+// 3) Home «Командная работа»: the client testimonial placeholder removed.
+// 4) Product «Многопользовательский ИИ для реальной работы между отделами»: our picture instead of the
+//    replica's English one (make-program-pictures.js step 5).
+const fs=require('fs'),path=require('path');
+const root=path.resolve(__dirname,'..','dust-preview');
+const F=p=>path.join(root,p);
+let changed=0;
+function edit(file,fn){const p=F(file),s=fs.readFileSync(p,'utf8'),t=fn(s);if(t!==s){fs.writeFileSync(p,t);changed++;console.log('changed',file)}}
+// remove the whole HTML element that starts at index i (balanced by tag name)
+function dropEl(h,i){const tag=h.slice(i+1).match(/^\w+/)[0];const re=new RegExp('<'+tag+'[\\s>]|</'+tag+'>','g');re.lastIndex=i;let d=0,m;
+  while((m=re.exec(h))){if(m[0][1]==='/'){d--;if(!d)return h.slice(0,i)+h.slice(m.index+m[0].length)}else d++}throw new Error('unbalanced '+tag)}
+function dropAll(h,marker,parentLevels=0){let i;while((i=h.indexOf(marker))>=0){for(let k=0;k<parentLevels;k++)i=h.lastIndexOf('<div',i-1);h=dropEl(h,i)}return h}
+function rep(s,a,b){return s.split(a).join(b)}
+
+const CARD01_OLD='Подключите MINDI к учётным и рабочим системам компании: 1С, SAP, ERP, WMS, CRM, Битрикс24, amoCRM, МойСклад, почте, хранилищам документов и BI.';
+const CARD01_NEW='Подключите MINDI к учётным и рабочим системам компании: ERP, MRP, MES, WMS, TMS, SCM, CRM, SRM, POS, HRM, СЭД, BI и другим, а также к почте и хранилищам документов.';
+const FLOW_OLD='почте, CRM, ERP, WMS, 1С, бухгалтерии, BI и хранилищах документов';
+const FLOW_NEW='почте, ERP, CRM, WMS, SCM, HRM, BI, системах документооборота и хранилищах документов';
+const DEP_IMG='/KnowledgeLab/dust-preview/static/landing/product/mindi-departments.jpg';
+
+edit('_next/static/chunks/942-home-ru.js',s=>{
+  s=rep(s,',(0,a.jsx)(r.t,{delay:160,children:(0,a.jsxs)("div",{className:"flex flex-row flex-wrap justify-start gap-3",children:[(0,a.jsx)(v(),{href:"/home/contact",children:(0,a.jsx)(s.zx,{variant:"highlight",size:"md",label:"Запросить демо",onClick:(0,w.v8)(w.H4.HOME,"hero_book_demo")})}),(0,a.jsx)(s.zx,{variant:"ghost-secondary",size:"md",label:"Попробовать бесплатно →",onClick:(0,w.v8)(w.H4.HOME,"hero_start_free",e)})]})})','');
+  const a=s.indexOf(',(0,a.jsx)(c.t,{as:"figure",delay:240');
+  if(a>=0){const end='n.role})]})]})]})})';const b=s.indexOf(end,a);if(b<0)throw new Error('figure end');s=s.slice(0,a)+s.slice(b+end.length)}
+  s=rep(s,CARD01_OLD,CARD01_NEW);s=rep(s,FLOW_OLD,FLOW_NEW);return s});
+edit('home/index.html',h=>{
+  h=dropAll(h,'<div class="home-reveal home-reveal-up"><div class="flex flex-row flex-wrap justify-start gap-3">');
+  h=dropAll(h,'<figure class="home-reveal home-reveal-up  m-0 mt-4 w-full">');
+  h=rep(h,CARD01_OLD,CARD01_NEW);h=rep(h,FLOW_OLD,FLOW_NEW);return h});
+edit('_next/static/chunks/pages/home/product-ru.js',s=>{
+  s=s.replace(/,\(0,r\.jsx\)\(i\.t,\{delay:160,children:\(0,r\.jsxs\)\("div",\{className:"mt-4 flex flex-row justify-center gap-4",children:\[.*?label:"Попробовать MINDI",icon:x\.Z\}\)\}\)\]\}\)\}\)/,'');
+  s=rep(s,'features:p.I,accordionTitle:"Многопользовательский ИИ для реальной работы между отделами"}','features:p.I,imageSrc:"'+DEP_IMG+'",accordionTitle:"Многопользовательский ИИ для реальной работы между отделами"}');
+  return s});
+edit('home/product/index.html',h=>{
+  h=dropAll(h,'<div class="mt-4 flex flex-row justify-center gap-4">',0);
+  h=rep(h,'/KnowledgeLab/dust-preview/static/landing/product/models.svg',DEP_IMG);return h});
+// 5) owner 2026-12-05: «MINDI в действии» shows what each system abbreviation means on hover: the picture is
+//    embedded as <iframe> (an SVG in <img> gets no mouse events; <object> is blocked by the page's CSP object-src 'none').
+const SYS_SVG='/KnowledgeLab/dust-preview/static/landing/home/mindi-systems.svg',SYS_ALT='Учётные и аналитические системы компании, подключённые к MINDI';
+const SYS_OBJ_CLASS='m-auto block h-auto w-full max-w-[420px]';
+edit('_next/static/chunks/942-home-ru.js',s=>rep(s,'(0,a.jsx)(I(),{src:"'+SYS_SVG+'",alt:"'+SYS_ALT+'",width:880,height:840,className:"m-auto h-auto w-full max-w-[420px] object-contain",priority:!1})',
+  '(0,a.jsx)("iframe",{src:"'+SYS_SVG+'",title:"'+SYS_ALT+'",loading:"lazy",scrolling:"no",className:"'+SYS_OBJ_CLASS+'",style:{aspectRatio:"880 / 840",border:0,background:"transparent"}})'));
+edit('home/index.html',h=>h.replace(/<img alt="Учётные и аналитические системы компании, подключённые к MINDI"[^>]*>/,
+  '<iframe src="'+SYS_SVG+'" title="'+SYS_ALT+'" loading="lazy" scrolling="no" class="'+SYS_OBJ_CLASS+'" style="aspect-ratio:880 / 840;border:0;background:transparent"></iframe>'));
+console.log('files changed:',changed);
