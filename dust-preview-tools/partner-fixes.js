@@ -80,3 +80,41 @@ edit('home/index.html',h=>h.replace(/(<img[^>]*?)class="object-cover object-bott
   fs.writeFileSync(sv,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1120" width="1120" height="1120"><image href="data:image/jpeg;base64,${fs.readFileSync(j).toString('base64')}" width="1120" height="1120"/></svg>`);}
 for(const f of ['_next/static/chunks/942-home-ru.js','home/index.html'])edit(f,s=>s.replace(/media\/engineering-mindi\.jpg/g,'media/engineering-mindi.svg'));
 edit('_next/static/chunks/1477-home-ru.js',s=>s.replace(/запись сеансов PostHog/g,'запись сеансов').replace(/ до отправки в PostHog/g,' до отправки'));
+// 11) owner 2026-12-05: Dust's visitor analytics switched off (empty key = tracker never starts). TODO: connect MINDI's own analytics later.
+edit('_next/static/chunks/2631.ded22ca7f355b87c.js',s=>s.replace(/let f="phc_[A-Za-z0-9]+"/,'let f=""'));
+// 12) owner 2026-12-05: quote marks on scenario cards (Dust's circle + quarter) -> MINDI logo elements
+// (owner's files dust-preview-tools/src/logo-el-*.png, trimmed to 96px height in static/landing/home).
+{const B='/KnowledgeLab/dust-preview/static/landing/home/';
+ const img=(n)=>`<img src="${B}logo-el-${n}.png" alt="" style="height:30px;width:auto" class="block"/>`;
+ const HTMLMARK=img('blue')+img('orange');
+ const JSMARK=(cls)=>`(0,a.jsxs)("div",{className:"flex items-center gap-1${cls}","aria-hidden":!0,children:[(0,a.jsx)("img",{src:"${B}logo-el-blue.png",alt:"",className:"block",style:{height:"30px",width:"auto"}}),(0,a.jsx)("img",{src:"${B}logo-el-orange.png",alt:"",className:"block",style:{height:"30px",width:"auto"}})]})`;
+ edit('_next/static/chunks/942-home-ru.js',s=>s.replace('(0,a.jsx)(P.j,{size:24})',JSMARK('')).replace('(0,a.jsx)(P.j,{className:"self-end",size:24})',JSMARK(' self-end')));
+ edit('home/index.html',h=>h.replace(/<span class="block rounded-full bg-green-300" style="width:24px;height:24px"><\/span><svg width="24" height="24" viewBox="0 0 12 12" class="block text-pink-300" aria-hidden="true"><path d="M0 0 H12 A12 12 0 0 1 0 12 Z" fill="currentColor"><\/path><\/svg>/g,HTMLMARK));}
+// 13) owner 2026-12-05: «все такие пиктограммки нужно поменять» -> list bullets and the quote-mark component use logo elements:
+// circle -> blue element, pie-bl (270deg) -> orange element, pie-br (0deg) -> glass element.
+{const B='/KnowledgeLab/dust-preview/static/landing/home/logo-el-';
+ edit('_next/static/chunks/942-home-ru.js',s=>s.replace(/function Q\(e\)\{let\{shape:t,colorClass:o,size:n=16\}=e;if\("circle"===t\).*?\}\)\}\)\}\)\}(?=function K\()/s,
+  `function Q(e){let{shape:t,size:n=16}=e;let l="circle"===t?"blue":"pie-bl"===t?"orange":"glass";return(0,a.jsx)("img",{src:"${B}"+l+".png",alt:"","aria-hidden":"true",className:"block flex-shrink-0",style:{height:Math.round(1.5*n),width:Math.round(1.75*n),objectFit:"contain"}})}`)
+  .replace(/function n\(e\)\{let\{className:t,size:o=12\}=e;return\(0,a\.jsxs\)\("div",\{className:"flex items-center gap-1 "\.concat\(null!=t\?t:""\)\.trim\(\),"aria-hidden":"true",children:\[\(0,a\.jsx\)\("span",\{className:"block rounded-full bg-green-300".*?\}\)\}\)\]\}\)\}/s,
+  `function n(e){let{className:t,size:o=12}=e;return(0,a.jsxs)("div",{className:"flex items-center gap-1 ".concat(null!=t?t:"").trim(),"aria-hidden":"true",children:[(0,a.jsx)("img",{src:"${B}blue.png",alt:"",className:"block",style:{height:Math.round(1.25*o),width:"auto"}}),(0,a.jsx)("img",{src:"${B}orange.png",alt:"",className:"block",style:{height:Math.round(1.25*o),width:"auto"}})]})}`));
+ const H=h=>h.replace(/<span aria-hidden="true" class="block flex-shrink-0 rounded-full bg-current text-[a-z]+-\d+" style="width:16px;height:16px"><\/span>/g,`<img src="${B}blue.png" alt="" aria-hidden="true" class="block flex-shrink-0" style="height:24px;width:28px;object-fit:contain"/>`)
+  .replace(/<span aria-hidden="true" class="block flex-shrink-0" style="width:16px;height:16px"><svg width="16" height="16" viewBox="0 0 12 12" class="block text-[a-z]+-\d+" style="transform:rotate\((\d+)deg\)"><path d="M0 0 H12 A12 12 0 0 1 0 12 Z" fill="currentColor"><\/path><\/svg><\/span>/g,(m,r)=>`<img src="${B}${r==='270'?'orange':'glass'}.png" alt="" aria-hidden="true" class="block flex-shrink-0" style="height:24px;width:28px;object-fit:contain"/>`)
+  .replace(/<span class="block rounded-full bg-green-300" style="width:(\d+)px;height:\d+px"><\/span><svg width="\d+" height="\d+" viewBox="0 0 12 12" class="block text-pink-300" aria-hidden="true"><path d="M0 0 H12 A12 12 0 0 1 0 12 Z" fill="currentColor"><\/path><\/svg>/g,(m,w)=>`<img src="${B}blue.png" alt="" class="block" style="height:${Math.round(w*1.25)}px;width:auto"/><img src="${B}orange.png" alt="" class="block" style="height:${Math.round(w*1.25)}px;width:auto"/>`);
+ edit('home/index.html',H);if(fs.existsSync(F('index.html')))edit('index.html',H);}
+// 14) owner 2026-12-05 «подбери по смыслу»: second set of logo elements (src/logo-elements-set2.jpg, cut out to
+// logo-el-blue/arch/orange/glass/m.png). List bullets follow the order of a list like the logo being built:
+// stroke -> arch -> orange (AI agent) -> wave. Quote opens with the single stroke and closes with the whole symbol.
+{const B='/KnowledgeLab/dust-preview/static/landing/home/logo-el-';const SEQ=['blue','arch','orange','glass'];
+ edit('_next/static/chunks/942-home-ru.js',s=>s
+  .replace('(0,a.jsx)(Q,{shape:e.shape,colorClass:e.colorClass})','(0,a.jsx)(Q,{shape:e.shape,colorClass:e.colorClass,idx:t})')
+  .replace(/function Q\(e\)\{let\{shape:t,size:n=16\}=e;let l="circle"===t\?"blue":"pie-bl"===t\?"orange":"glass";/,'function Q(e){let{shape:t,size:n=16,idx:x=0}=e;let l='+JSON.stringify(SEQ)+'[x%4];')
+  .replace(/\(0,a\.jsx\)\("img",\{src:"[^"]*logo-el-blue\.png",alt:"",className:"block",style:\{height:"30px",width:"auto"\}\}\),\(0,a\.jsx\)\("img",\{src:"[^"]*logo-el-orange\.png",alt:"",className:"block",style:\{height:"30px",width:"auto"\}\}\)\]\}\)/g,(m,o,str)=>m)
+ );
+ // quote marks: first mark of each card = stroke, second = whole symbol
+ const q=(s,re,mk)=>{let k=0;return s.replace(re,()=>mk(k++))};
+ edit('_next/static/chunks/942-home-ru.js',s=>q(s,/\(0,a\.jsx\)\("img",\{src:"[^"]*logo-el-blue\.png",alt:"",className:"block",style:\{height:"30px",width:"auto"\}\}\),\(0,a\.jsx\)\("img",\{src:"[^"]*logo-el-orange\.png",alt:"",className:"block",style:\{height:"30px",width:"auto"\}\}\)/g,
+   k=>`(0,a.jsx)("img",{src:"${B}${k%2?'m':'blue'}.png",alt:"",className:"block",style:{height:"32px",width:"auto"}})`));
+ const H=h=>{h=q(h,/<img src="[^"]*logo-el-blue\.png" alt="" class="block" style="height:30px;width:auto"\/><img src="[^"]*logo-el-orange\.png" alt="" class="block" style="height:30px;width:auto"\/>/g,
+   k=>`<img src="${B}${k%2?'m':'blue'}.png" alt="" class="block" style="height:32px;width:auto"/>`);
+  return q(h,/<img src="[^"]*logo-el-(?:blue|orange|glass|arch)\.png" alt="" aria-hidden="true" class="block flex-shrink-0"/g,k=>`<img src="${B}${SEQ[k%4]}.png" alt="" aria-hidden="true" class="block flex-shrink-0"`)};
+ edit('home/index.html',H);if(fs.existsSync(F('index.html')))edit('index.html',H);}
