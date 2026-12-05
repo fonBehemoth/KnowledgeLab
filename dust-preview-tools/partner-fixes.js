@@ -122,3 +122,6 @@ edit('_next/static/chunks/2631.ded22ca7f355b87c.js',s=>s.replace(/let f="phc_[A-
 edit('_next/static/chunks/942-home-ru.js',s=>s.replace('function _(){let{news:e}=arguments.length>0','function _(){return null;let{news:e}=arguments.length>0'));
 const dropNews=h=>{const i=h.indexOf('Новости и объявления');if(i<0)return h;const a=h.lastIndexOf('<section',i),b=h.indexOf('</section>',i);return a<0||b<0?h:h.slice(0,a)+h.slice(b+10)};
 edit('home/index.html',dropNews);if(fs.existsSync(F('index.html')))edit('index.html',dropNews);
+// 16) owner 2026-12-05: «Локальная модель» picture on Продукт = laptop on the glass table from the last page of
+// output/pdf/MINDI_BUSINESS_RU.pdf (page 10 rendered at 200 dpi, crop 1870x1490+1953+470, top extended to a square)
+// -> static/landing/product/local-model-laptop.jpg, wrapped as local-model.svg (same file name the page already uses).
