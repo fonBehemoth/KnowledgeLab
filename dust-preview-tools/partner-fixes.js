@@ -47,4 +47,19 @@ edit('_next/static/chunks/942-home-ru.js',s=>rep(s,'(0,a.jsx)(I(),{src:"'+SYS_SV
   '(0,a.jsx)("iframe",{src:"'+SYS_SVG+'",title:"'+SYS_ALT+'",loading:"lazy",scrolling:"no",className:"'+SYS_OBJ_CLASS+'",style:{aspectRatio:"880 / 840",border:0,background:"transparent"}})'));
 edit('home/index.html',h=>h.replace(/<img alt="Учётные и аналитические системы компании, подключённые к MINDI"[^>]*>/,
   '<iframe src="'+SYS_SVG+'" title="'+SYS_ALT+'" loading="lazy" scrolling="no" class="'+SYS_OBJ_CLASS+'" style="aspect-ratio:880 / 840;border:0;background:transparent"></iframe>'));
+// 6) owner 2026-12-05: the testimonial placeholder carousel shows three usage scenarios with AI-generated
+//    portraits of non-existent people (JPEG wrapped in SVG: next/image sends a JPEG to its optimiser, absent on static hosting). Not presented as client quotes: role instead of a name, third person.
+const P='/KnowledgeLab/dust-preview/static/landing/people/';
+const SCEN=[
+  ['Разбор расходов по магазинам за минуту, со ссылками на документы.','Финансовый директор','Розничная сеть','scenario-1.svg',''],
+  ['Остатки, сроки поставщиков и претензии в одном ответе перед заказом.','Менеджер по закупкам','Дистрибуция','scenario-2.svg',',bg:"bg-violet-50"'],
+  ['Продажи, отпуска и задачи по новой точке в сводке к утренней планёрке.','Директор сети магазинов','Розничная сеть','scenario-3.svg','']
+];
+const OLD_ET='let et=[{quote:"Здесь будет отзыв клиента.",authorName:"Имя Фамилия",authorRole:"Должность, компания",imageSrc:"/KnowledgeLab/dust-preview/static/landing/people/client-placeholder.svg",imageAlt:"Место для фото клиента"},{quote:"Здесь будет отзыв клиента.",authorName:"Имя Фамилия",authorRole:"Должность, компания",imageSrc:"/KnowledgeLab/dust-preview/static/landing/people/client-placeholder.svg",imageAlt:"Место для фото клиента",bg:"bg-violet-50"}];';
+const NEW_ET='let et=['+SCEN.map(([q,n,r,img,bg])=>'{quote:'+JSON.stringify(q)+',authorName:'+JSON.stringify(n)+',authorRole:'+JSON.stringify(r)+',imageSrc:"'+P+img+'",imageAlt:'+JSON.stringify(n)+bg+'}').join(',')+'];';
+edit('_next/static/chunks/942-home-ru.js',s=>rep(s,OLD_ET,NEW_ET));
+edit('home/index.html',h=>{let k=0;h=h.replace(/Здесь будет отзыв клиента\./g,()=>{const q=SCEN[Math.min(k++,2)%3][0];return q});
+  k=0;h=h.replace(/Имя Фамилия/g,()=>SCEN[Math.min(k++,2)%3][1]);k=0;h=h.replace(/Должность, компания/g,()=>SCEN[Math.min(k++,2)%3][2]);
+  h=h.replace(/(<img alt=")Место для фото клиента("[^>]*src="\/KnowledgeLab\/dust-preview\/static\/landing\/people\/)client-placeholder\.svg"/,'$1'+SCEN[0][1]+'$2scenario-1.svg"');
+  return h});
 console.log('files changed:',changed);
