@@ -118,3 +118,7 @@ edit('_next/static/chunks/2631.ded22ca7f355b87c.js',s=>s.replace(/let f="phc_[A-
    k=>`<img src="${B}${k%2?'m':'blue'}.png" alt="" class="block" style="height:32px;width:auto"/>`);
   return q(h,/<img src="[^"]*logo-el-(?:blue|orange|glass|arch)\.png" alt="" aria-hidden="true" class="block flex-shrink-0"/g,k=>`<img src="${B}${SEQ[k%4]}.png" alt="" aria-hidden="true" class="block flex-shrink-0"`)};
  edit('home/index.html',H);if(fs.existsSync(F('index.html')))edit('index.html',H);}
+// 15) owner 2026-12-05: news block («В прессе / Новости и объявления») removed from the home page.
+edit('_next/static/chunks/942-home-ru.js',s=>s.replace('function _(){let{news:e}=arguments.length>0','function _(){return null;let{news:e}=arguments.length>0'));
+const dropNews=h=>{const i=h.indexOf('Новости и объявления');if(i<0)return h;const a=h.lastIndexOf('<section',i),b=h.indexOf('</section>',i);return a<0||b<0?h:h.slice(0,a)+h.slice(b+10)};
+edit('home/index.html',dropNews);if(fs.existsSync(F('index.html')))edit('index.html',dropNews);
