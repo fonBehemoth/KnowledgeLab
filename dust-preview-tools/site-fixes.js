@@ -9,7 +9,7 @@ const fs=require('fs'),path=require('path');
 const root=path.resolve(__dirname,'..','dust-preview');
 
 // pictures of the MINDI program shown instead of the Dust hover videos of the home cards 01-04
-const LANDING='/KnowledgeLab/dust-preview/static/landing/';
+const LANDING='/mindi/site/static/landing/';
 const HOVER={'knows-your-company':LANDING+'home/mindi-systems.svg','team-sport':LANDING+'home/team-mindi-program.jpg',
   'best-model':LANDING+'product/mindi-gallery-workspace.jpg','compounds':LANDING+'product/govern-mindi.jpg'};
 // page chunk with the nav/footer link lists (original and the Russian copy made by bake-home.js)
@@ -27,7 +27,7 @@ const CHUNK_RAW=[
   ['(0,a.jsx)("video",{ref:s,src:t.hoverVideoSrc,muted:!0,loop:!0,playsInline:!0,preload:"metadata",className:','(0,a.jsx)("img",{src:t.hoverVideoSrc,alt:"",className:'],
   // icon links rendered by next/head after hydration: the same version parameter as in fixHtml
   ...['favicon','AppIcon','AppIcon_60','AppIcon_76','AppIcon_120','AppIcon_152','AppIcon_167','AppIcon_180','AppIcon_192','AppIcon_228']
-    .map(n=>['"/KnowledgeLab/dust-preview/static/'+n+'.png"','"/KnowledgeLab/dust-preview/static/'+n+'.png?v=mindi2"']),
+    .map(n=>['"/mindi/site/static/'+n+'.png"','"/mindi/site/static/'+n+'.png?v=mindi2"']),
   ...Object.entries(HOVER).map(([v,p])=>['hoverVideoSrc:"'+LANDING+'home/features/'+v+'.mp4"','hoverVideoSrc:"'+p+'"'])
 ];
 function fixChunk(src){for(const [a,b] of CHUNK_RAW)src=src.split(a).join(b);return src}
@@ -36,19 +36,19 @@ function fixChunk(src){for(const [a,b] of CHUNK_RAW)src=src.split(a).join(b);ret
 // (internal links have no target attribute; "#" is not prefixed with the base path)
 function fixHtml(h){
   h=h.replace(/<a target="_blank" (role="menuitem" class="[^"]*") href="https:\/\/docs\.dust\.tt\/docs\/(?:intro|use-cases)">/g,'<a $1 href="#">');
-  h=h.replace(/<a target="_blank" (role="menuitem" class="[^"]*") href="\/KnowledgeLab\/dust-preview\/blog\/">/g,'<a $1 href="/KnowledgeLab/dust-preview/blog/">');
+  h=h.replace(/<a target="_blank" (role="menuitem" class="[^"]*") href="\/mindi\/site\/blog\/">/g,'<a $1 href="/mindi/site/blog/">');
   h=h.replace(/<a target="_blank" href="https:\/\/docs\.dust\.tt">/g,'<a href="#">');
-  h=h.replace(/<a target="_blank" href="https:\/\/trust\.dust\.com">/g,'<a href="/KnowledgeLab/dust-preview/home/security/">');
+  h=h.replace(/<a target="_blank" href="https:\/\/trust\.dust\.com">/g,'<a href="/mindi/site/home/security/">');
   h=h.replace(/( aria-label="Войти"| aria-label="Sign in")? href="https:\/\/dust\.tt\/api\/workos\/login\?returnTo=%2Fapi%2Flogin"/g,'$1 href="#"');
   // home cards 01-04: picture of the program instead of the Dust hover video (the markup React renders)
-  h=h.replace(/<video src="\/KnowledgeLab\/dust-preview\/static\/landing\/home\/features\/([a-z-]+)\.mp4" muted="" loop="" playsinline="" preload="metadata" (class="[^"]*")><\/video>/g,(m,v,c)=>HOVER[v]?'<img src="'+HOVER[v]+'" alt="" '+c+'/>':m);
+  h=h.replace(/<video src="\/mindi\/site\/static\/landing\/home\/features\/([a-z-]+)\.mp4" muted="" loop="" playsinline="" preload="metadata" (class="[^"]*")><\/video>/g,(m,v,c)=>HOVER[v]?'<img src="'+HOVER[v]+'" alt="" '+c+'/>':m);
   // tab and home-screen icons: same file names as the former Dust icons, so browsers kept showing the cached
   // Dust icon (owner 2026-12-04: «фавикон на сайте не убрал»); a version parameter makes them load the MINDI files
-  h=h.replace(/(href="\/KnowledgeLab\/dust-preview\/static\/(?:favicon|AppIcon(?:_\d+)?)\.png)"/g,'$1?v=mindi2"');
+  h=h.replace(/(href="\/mindi\/site\/static\/(?:favicon|AppIcon(?:_\d+)?)\.png)"/g,'$1?v=mindi2"');
   // Dust's Datadog monitoring loader (loads a third-party script; its config lists dust.tt addresses)
   h=h.replace(/<script id="datadog-rum"[\s\S]*?<\/script>/,'');
   // MINDI presentation colours (dust-preview/mindi-palette.css, made by make-palette.js), after the site CSS
-  if(!h.includes('mindi-palette.css')&&h.includes('</head>'))h=h.replace('</head>','<link rel="stylesheet" href="/KnowledgeLab/dust-preview/mindi-palette.css"/></head>');
+  if(!h.includes('mindi-palette.css')&&h.includes('</head>'))h=h.replace('</head>','<link rel="stylesheet" href="/mindi/site/mindi-palette.css"/></head>');
   return h;
 }
 module.exports={fixChunk,fixHtml};

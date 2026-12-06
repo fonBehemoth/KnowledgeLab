@@ -10,7 +10,7 @@ const root=path.resolve(__dirname,'..','dust-preview');const CH=path.join(root,'
 const dictRaw=JSON.parse(fs.readFileSync(path.join(__dirname,'home.ru.json'),'utf8'));delete dictRaw._note;
 const plain=new Map(),ctx=new Map();
 for(const [k,v] of Object.entries(dictRaw)){const i=k.lastIndexOf('|');if(i>0&&/^[a-z]+$/.test(k.slice(i+1)))ctx.set(k,v);else plain.set(k,v)}
-const LOGO='/KnowledgeLab/dust-preview/static/mindi-logo.png';
+const LOGO='/mindi/site/static/mindi-logo.png';
 const SKIP=/(variant|id|ref|type|key|startRoom|as|className|accent|shape|colorClass|rel|strategy|side|href|src|case|===|==|!==|!=)\s*:?\s*$/;
 const unused=new Set(Object.keys(dictRaw));const log=[];
 
@@ -53,15 +53,15 @@ function replaceLogoComponent(file){
 
 // «MINDI в действии»: company accounting/analytics systems around MINDI (owner 2026-12-04, make-systems.js).
 // An SVG: next/image does not send it to the image optimiser, which does not exist on static hosting.
-const FLOW='/KnowledgeLab/dust-preview/static/landing/home/mindi-systems.svg';
+const FLOW='/mindi/site/static/landing/home/mindi-systems.svg';
 // «Командная работа»: screenshots of the MINDI program (owner 2026-12-04, make-program-pictures.js)
 const COLLAB='/static/landing/home/team-mindi-program.jpg';
 // own security page instead of the Dust Trust Center (owner 2026-12-04)
-const SECURITY='/KnowledgeLab/dust-preview/home/security/';
+const SECURITY='/mindi/site/home/security/';
 // tab "Engineering": picture with the @engHelp agent, Dust logo replaced by MINDI (2026-12-03)
-const ENG='/KnowledgeLab/dust-preview/media/engineering-mindi.jpg';
-const PH='/KnowledgeLab/dust-preview/static/landing/people/client-placeholder.svg';
-const LOGO_PH='/KnowledgeLab/dust-preview/static/landing/home/client-logo-placeholder.svg';
+const ENG='/mindi/site/media/engineering-mindi.jpg';
+const PH='/mindi/site/static/landing/people/client-placeholder.svg';
+const LOGO_PH='/mindi/site/static/landing/home/client-logo-placeholder.svg';
 const LOGOS=Array.from({length:12},()=>({name:'Логотип клиента',src:LOGO_PH,width:600,height:300,caseStudyUrl:null}));
 const PEOPLE=['quote-testimonial.png','shashank-khanna.png','ryan-wang.png','matthieu-birach.jpg'];
 // fallback press list in chunk 942 (used when the page has no news data)
@@ -69,7 +69,7 @@ const PRESS_FALLBACK=/let T=\[\{source:"VIBESCALING PODCAST"[\s\S]*?\}\];/;
 const C942='942-b17bc0fb140a3e40.js',C1477='1477-876c99518da833d2.js',R942='942-home-ru.js',R1477='1477-home-ru.js';
 bakeChunk(C942,R942,[
   // link-preview image used by next/head after hydration (2026-12-03)
-  ['"https://dust.tt/static/og_image.png"','"https://fonbehemoth.github.io/KnowledgeLab/dust-preview/static/mindi-logo.png"'],
+  ['"https://dust.tt/static/og_image.png"','"https://fonbehemoth.github.io/mindi/site/static/mindi-logo.png"'],
   ['class="room-label" x="14" y="3">Engineering<','class="room-label" x="14" y="3">Разработка<'],
   ['class="room-label" x="14" y="3">Marketing<','class="room-label" x="14" y="3">Маркетинг<'],
   ['class="room-label" x="14" y="3">Support<','class="room-label" x="14" y="3">Поддержка<'],
@@ -79,16 +79,16 @@ bakeChunk(C942,R942,[
   ['startRoom:"office-t",label:"@Dust"','startRoom:"office-t",label:"@MINDI"'],
   // owner's remarks 2026-12-02: diagram with the MINDI symbol, MINDI collaboration picture,
   // neutral photo placeholder instead of real people, press fallback list without real outlets
-  ['/KnowledgeLab/dust-preview/static/landing/home/coordinated-flow.png',FLOW],
-  ['/KnowledgeLab/dust-preview/static/landing/functions/engineering.jpg',ENG],
+  ['/mindi/site/static/landing/home/coordinated-flow.png',FLOW],
+  ['/mindi/site/static/landing/functions/engineering.jpg',ENG],
   ['/static/landing/home/team-sport-collab.svg',COLLAB],
   // security block (owner 2026-12-04): own security page instead of the Dust Trust Center;
   // data storage on the customer's own servers added to card 01
   ['href:"https://dust.tt/security"','href:"'+SECURITY+'"'],
   ['"Хранение данных в США или ЕС",','"Хранение данных в США или ЕС","Хранение данных на ваших серверах",'],
   // site address used by next/head for og:url after hydration
-  ['"https://dust.tt".concat(','"https://fonbehemoth.github.io/KnowledgeLab/dust-preview".concat('],
-  ...PEOPLE.map(p=>['/KnowledgeLab/dust-preview/static/landing/people/'+p,PH]),
+  ['"https://dust.tt".concat(','"https://fonbehemoth.github.io/mindi/site".concat('],
+  ...PEOPLE.map(p=>['/mindi/site/static/landing/people/'+p,PH]),
   // client logo strip: neutral placeholders instead of real company logos (owner 2026-12-03)
   ['function p(){let{query:e}=(0,u.useRouter)(),{geoData:t}=(0,i.Z)(),o="string"==typeof e.geo?e.geo.toUpperCase():void 0,a=null!=o?o:null==t?void 0:t.countryCode,n=(0,r.$O)(a);return(0,l.S)(n,(0,r.NP)((0,r.rJ)(n)))}','function p(){return '+JSON.stringify(LOGOS)+'}'],
   [PRESS_FALLBACK,'let T=['+[1,2,3].map(()=>'{source:"Источник",title:"Здесь будут новости компании",date:"Дата",href:"#"}').join(',')+'];']
@@ -154,7 +154,7 @@ h=h.replace(/>Legal</g,'>'+ctx.get('Legal|footer')+'<');
 h=h.replace(/<svg xmlns="http:\/\/www.w3.org\/2000\/svg" width="1em" height="1em" fill="none" viewBox="0 0 96 24" class="([^"]*)">[\s\S]*?<\/svg>/g,(m,cls)=>'<img src="'+LOGO+'" alt="MINDI" class="'+cls+' mindi-logo"/>');
 // chunks, theme css, language flag
 h=h.split('/_next/static/chunks/'+C942).join('/_next/static/chunks/'+R942).split('/_next/static/chunks/'+C1477).join('/_next/static/chunks/'+R1477).split('/_next/static/chunks/'+C1245).join('/_next/static/chunks/'+R1245);
-if(!h.includes('mindi-theme.css'))h=h.replace('</head>','<link rel="stylesheet" href="/KnowledgeLab/dust-preview/mindi-theme.css"/></head>');
+if(!h.includes('mindi-theme.css'))h=h.replace('</head>','<link rel="stylesheet" href="/mindi/site/mindi-theme.css"/></head>');
 h=h.replace('<html>','<html lang="ru" data-preview-baked="ru">');
 // __NEXT_DATA__ news (press block)
 h=h.replace(/(<script id="__NEXT_DATA__" type="application\/json">)([\s\S]*?)(<\/script>)/,(m,a,j,b)=>{const data=JSON.parse(j);

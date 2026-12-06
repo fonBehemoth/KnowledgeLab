@@ -24,7 +24,7 @@
 .expense-panel {
   display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 32px;
   padding: clamp(18px, 4vw, 54px); overflow: hidden; border-radius: 30px;
-  background: linear-gradient(90deg,#f5f9fdef,#f5f9fdf7), url('/KnowledgeLab/mindi-preview/assets/art-03.png') center/cover;
+  background: linear-gradient(90deg,#f5f9fdef,#f5f9fdf7), url('/mindi/mindi-preview/assets/art-03.png') center/cover;
   color: #1b344c;
 }
 .expense-visual { width: min(100%, 320px); aspect-ratio: 1; align-self: center; justify-self: center; display: grid; place-items: center; position: relative; }

@@ -21,7 +21,7 @@ const CARD01_OLD='Подключите MINDI к учётным и рабочим
 const CARD01_NEW='Подключите MINDI к учётным и рабочим системам компании: ERP, MRP, MES, WMS, TMS, SCM, CRM, SRM, POS, HRM, СЭД, BI и другим, а также к почте и хранилищам документов.';
 const FLOW_OLD='почте, CRM, ERP, WMS, 1С, бухгалтерии, BI и хранилищах документов';
 const FLOW_NEW='почте, ERP, CRM, WMS, SCM, HRM, BI, системах документооборота и хранилищах документов';
-const DEP_IMG='/KnowledgeLab/dust-preview/static/landing/product/mindi-departments.jpg';
+const DEP_IMG='/mindi/site/static/landing/product/mindi-departments.jpg';
 
 edit('_next/static/chunks/942-home-ru.js',s=>{
   s=rep(s,',(0,a.jsx)(r.t,{delay:160,children:(0,a.jsxs)("div",{className:"flex flex-row flex-wrap justify-start gap-3",children:[(0,a.jsx)(v(),{href:"/home/contact",children:(0,a.jsx)(s.zx,{variant:"highlight",size:"md",label:"Запросить демо",onClick:(0,w.v8)(w.H4.HOME,"hero_book_demo")})}),(0,a.jsx)(s.zx,{variant:"ghost-secondary",size:"md",label:"Попробовать бесплатно →",onClick:(0,w.v8)(w.H4.HOME,"hero_start_free",e)})]})})','');
@@ -38,10 +38,10 @@ edit('_next/static/chunks/pages/home/product-ru.js',s=>{
   return s});
 edit('home/product/index.html',h=>{
   h=dropAll(h,'<div class="mt-4 flex flex-row justify-center gap-4">',0);
-  h=rep(h,'/KnowledgeLab/dust-preview/static/landing/product/models.svg',DEP_IMG);return h});
+  h=rep(h,'/mindi/site/static/landing/product/models.svg',DEP_IMG);return h});
 // 5) owner 2026-12-05: «MINDI в действии» shows what each system abbreviation means on hover: the picture is
 //    embedded as <iframe> (an SVG in <img> gets no mouse events; <object> is blocked by the page's CSP object-src 'none').
-const SYS_SVG='/KnowledgeLab/dust-preview/static/landing/home/mindi-systems.svg',SYS_ALT='Учётные и аналитические системы компании, подключённые к MINDI';
+const SYS_SVG='/mindi/site/static/landing/home/mindi-systems.svg',SYS_ALT='Учётные и аналитические системы компании, подключённые к MINDI';
 const SYS_OBJ_CLASS='m-auto block h-auto w-full max-w-[420px]';
 edit('_next/static/chunks/942-home-ru.js',s=>rep(s,'(0,a.jsx)(I(),{src:"'+SYS_SVG+'",alt:"'+SYS_ALT+'",width:880,height:840,className:"m-auto h-auto w-full max-w-[420px] object-contain",priority:!1})',
   '(0,a.jsx)("iframe",{src:"'+SYS_SVG+'",title:"'+SYS_ALT+'",loading:"lazy",scrolling:"no",className:"'+SYS_OBJ_CLASS+'",style:{aspectRatio:"880 / 840",border:0,background:"transparent"}})'));
@@ -49,18 +49,18 @@ edit('home/index.html',h=>h.replace(/<img alt="Учётные и аналити�
   '<iframe src="'+SYS_SVG+'" title="'+SYS_ALT+'" loading="lazy" scrolling="no" class="'+SYS_OBJ_CLASS+'" style="aspect-ratio:880 / 840;border:0;background:transparent"></iframe>'));
 // 6) owner 2026-12-05: the testimonial placeholder carousel shows three usage scenarios with AI-generated
 //    portraits of non-existent people (JPEG wrapped in SVG: next/image sends a JPEG to its optimiser, absent on static hosting). Not presented as client quotes: role instead of a name, third person.
-const P='/KnowledgeLab/dust-preview/static/landing/people/';
+const P='/mindi/site/static/landing/people/';
 const SCEN=[
   ['Разбор расходов по магазинам за минуту, со ссылками на документы.','Финансовый директор','Розничная сеть','scenario-1.svg',''],
   ['Остатки, сроки поставщиков и претензии в одном ответе перед заказом.','Менеджер по закупкам','Дистрибуция','scenario-2.svg',',bg:"bg-violet-50"'],
   ['Продажи, отпуска и задачи по новой точке в сводке к утренней планёрке.','Директор сети магазинов','Розничная сеть','scenario-3.svg','']
 ];
-const OLD_ET='let et=[{quote:"Здесь будет отзыв клиента.",authorName:"Имя Фамилия",authorRole:"Должность, компания",imageSrc:"/KnowledgeLab/dust-preview/static/landing/people/client-placeholder.svg",imageAlt:"Место для фото клиента"},{quote:"Здесь будет отзыв клиента.",authorName:"Имя Фамилия",authorRole:"Должность, компания",imageSrc:"/KnowledgeLab/dust-preview/static/landing/people/client-placeholder.svg",imageAlt:"Место для фото клиента",bg:"bg-violet-50"}];';
+const OLD_ET='let et=[{quote:"Здесь будет отзыв клиента.",authorName:"Имя Фамилия",authorRole:"Должность, компания",imageSrc:"/mindi/site/static/landing/people/client-placeholder.svg",imageAlt:"Место для фото клиента"},{quote:"Здесь будет отзыв клиента.",authorName:"Имя Фамилия",authorRole:"Должность, компания",imageSrc:"/mindi/site/static/landing/people/client-placeholder.svg",imageAlt:"Место для фото клиента",bg:"bg-violet-50"}];';
 const NEW_ET='let et=['+SCEN.map(([q,n,r,img,bg])=>'{quote:'+JSON.stringify(q)+',authorName:'+JSON.stringify(n)+',authorRole:'+JSON.stringify(r)+',imageSrc:"'+P+img+'",imageAlt:'+JSON.stringify(n)+bg+'}').join(',')+'];';
 edit('_next/static/chunks/942-home-ru.js',s=>rep(s,OLD_ET,NEW_ET));
 edit('home/index.html',h=>{let k=0;h=h.replace(/Здесь будет отзыв клиента\./g,()=>{const q=SCEN[Math.min(k++,2)%3][0];return q});
   k=0;h=h.replace(/Имя Фамилия/g,()=>SCEN[Math.min(k++,2)%3][1]);k=0;h=h.replace(/Должность, компания/g,()=>SCEN[Math.min(k++,2)%3][2]);
-  h=h.replace(/(<img alt=")Место для фото клиента("[^>]*src="\/KnowledgeLab\/dust-preview\/static\/landing\/people\/)client-placeholder\.svg"/,'$1'+SCEN[0][1]+'$2scenario-1.svg"');
+  h=h.replace(/(<img alt=")Место для фото клиента("[^>]*src="\/mindi\/site\/static\/landing\/people\/)client-placeholder\.svg"/,'$1'+SCEN[0][1]+'$2scenario-1.svg"');
   return h});
 // 7) owner 2026-12-05: department tabs had no pictures (Dust's .jpg were never copied); program screenshots
 // as SVG wrappers made by make-program-pictures.js step 6.
@@ -84,7 +84,7 @@ edit('_next/static/chunks/1477-home-ru.js',s=>s.replace(/запись сеанс
 edit('_next/static/chunks/2631.ded22ca7f355b87c.js',s=>s.replace(/let f="phc_[A-Za-z0-9]+"/,'let f=""'));
 // 12) owner 2026-12-05: quote marks on scenario cards (Dust's circle + quarter) -> MINDI logo elements
 // (owner's files dust-preview-tools/src/logo-el-*.png, trimmed to 96px height in static/landing/home).
-{const B='/KnowledgeLab/dust-preview/static/landing/home/';
+{const B='/mindi/site/static/landing/home/';
  const img=(n)=>`<img src="${B}logo-el-${n}.png" alt="" style="height:30px;width:auto" class="block"/>`;
  const HTMLMARK=img('blue')+img('orange');
  const JSMARK=(cls)=>`(0,a.jsxs)("div",{className:"flex items-center gap-1${cls}","aria-hidden":!0,children:[(0,a.jsx)("img",{src:"${B}logo-el-blue.png",alt:"",className:"block",style:{height:"30px",width:"auto"}}),(0,a.jsx)("img",{src:"${B}logo-el-orange.png",alt:"",className:"block",style:{height:"30px",width:"auto"}})]})`;
@@ -92,7 +92,7 @@ edit('_next/static/chunks/2631.ded22ca7f355b87c.js',s=>s.replace(/let f="phc_[A-
  edit('home/index.html',h=>h.replace(/<span class="block rounded-full bg-green-300" style="width:24px;height:24px"><\/span><svg width="24" height="24" viewBox="0 0 12 12" class="block text-pink-300" aria-hidden="true"><path d="M0 0 H12 A12 12 0 0 1 0 12 Z" fill="currentColor"><\/path><\/svg>/g,HTMLMARK));}
 // 13) owner 2026-12-05: «все такие пиктограммки нужно поменять» -> list bullets and the quote-mark component use logo elements:
 // circle -> blue element, pie-bl (270deg) -> orange element, pie-br (0deg) -> glass element.
-{const B='/KnowledgeLab/dust-preview/static/landing/home/logo-el-';
+{const B='/mindi/site/static/landing/home/logo-el-';
  edit('_next/static/chunks/942-home-ru.js',s=>s.replace(/function Q\(e\)\{let\{shape:t,colorClass:o,size:n=16\}=e;if\("circle"===t\).*?\}\)\}\)\}\)\}(?=function K\()/s,
   `function Q(e){let{shape:t,size:n=16}=e;let l="circle"===t?"blue":"pie-bl"===t?"orange":"glass";return(0,a.jsx)("img",{src:"${B}"+l+".png",alt:"","aria-hidden":"true",className:"block flex-shrink-0",style:{height:Math.round(1.5*n),width:Math.round(1.75*n),objectFit:"contain"}})}`)
   .replace(/function n\(e\)\{let\{className:t,size:o=12\}=e;return\(0,a\.jsxs\)\("div",\{className:"flex items-center gap-1 "\.concat\(null!=t\?t:""\)\.trim\(\),"aria-hidden":"true",children:\[\(0,a\.jsx\)\("span",\{className:"block rounded-full bg-green-300".*?\}\)\}\)\]\}\)\}/s,
@@ -104,7 +104,7 @@ edit('_next/static/chunks/2631.ded22ca7f355b87c.js',s=>s.replace(/let f="phc_[A-
 // 14) owner 2026-12-05 «подбери по смыслу»: second set of logo elements (src/logo-elements-set2.jpg, cut out to
 // logo-el-blue/arch/orange/glass/m.png). List bullets follow the order of a list like the logo being built:
 // stroke -> arch -> orange (AI agent) -> wave. Quote opens with the single stroke and closes with the whole symbol.
-{const B='/KnowledgeLab/dust-preview/static/landing/home/logo-el-';const SEQ=['blue','arch','orange','glass'];
+{const B='/mindi/site/static/landing/home/logo-el-';const SEQ=['blue','arch','orange','glass'];
  edit('_next/static/chunks/942-home-ru.js',s=>s
   .replace('(0,a.jsx)(Q,{shape:e.shape,colorClass:e.colorClass})','(0,a.jsx)(Q,{shape:e.shape,colorClass:e.colorClass,idx:t})')
   .replace(/function Q\(e\)\{let\{shape:t,size:n=16\}=e;let l="circle"===t\?"blue":"pie-bl"===t\?"orange":"glass";/,'function Q(e){let{shape:t,size:n=16,idx:x=0}=e;let l='+JSON.stringify(SEQ)+'[x%4];')

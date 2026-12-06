@@ -2,9 +2,9 @@
 
 Public presentation website by GENRON, in Ukrainian, English and Russian.
 
-- https://fonbehemoth.github.io/KnowledgeLab/mindi/uk/
-- https://fonbehemoth.github.io/KnowledgeLab/mindi/en/
-- https://fonbehemoth.github.io/KnowledgeLab/mindi/ru/
+- https://fonbehemoth.github.io/mindi/mindi/uk/
+- https://fonbehemoth.github.io/mindi/mindi/en/
+- https://fonbehemoth.github.io/mindi/mindi/ru/
 
 Company introduction, MINDI, AI specialists, systems, application projects, control, implementation and contact are separate pages. Light/dark themes, DIN Pro, product screens and a business information flow diagram are preserved.
 
